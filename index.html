@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pogromnacht in Hof</title>
+<meta name="claude:search" content="Informationsseite im Stil eines Gedenkplakats über die Novemberpogrome 1938 (Reichspogromnacht), allgemein und am Beispiel der Stadt Hof an der Saale. Inhalte in Reitern: Überblick, Zeitleiste zum Durchklicken, Hof 1938, Behauptungen prüfen und Erinnern heute und ein Quiz mit zehn Fragen, überwiegend in Stichpunkten. Dunkle, ruhige Gestaltung mit einem gezeichneten zerbrochenen Fenster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE: ernst, ruhig, sachlich – Gedenken statt Effekt; knapp, in Stichpunkten.
+   IDEA: eine Gedenktafel bei Nacht, davor das Glas der zerschlagenen Fenster; Inhalte wie Karteireiter.
+   PICTURE: Rundbogenfenster in einer Ziegelwand, zerbrochene Verglasung, Feuerschein, Scherben am Boden.
+   COLOUR and TYPE: Nacht-Anthrazit, Steinweiß, gedämpftes Glutrot, kaltes Glasblau; Newsreader + Public Sans.
+   LAYOUT: Kopf als Nachtszene über volle Breite, Reiterleiste als Schiene, ein Reiter sichtbar. */
+:root{color-scheme:dark;--bg:#141518;--bg2:#1c1e22;--bg3:#262930;--card:#191b1f;--ink:#efede8;--mut:#a7a59f;--line:#2f3238;--acc:#d9603f;--acc2:#f0a36b;--glass:#a9c0d0;--brick:#3a2a26}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1ec;--bg2:#e9e6df;--bg3:#dcd8cf;--card:#fbfaf7;--ink:#1c1d20;--mut:#5d5b56;--line:#d3cfc6;--acc:#b23a22;--acc2:#c9682e;--glass:#58758a;--brick:#cdb7ad}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg2);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.06;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.2vw,62px);letter-spacing:-.01em}h1 em{font-weight:400;color:var(--acc2)}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px;margin-bottom:10px}
+p{margin:0 0 12px;max-width:66ch}
+.in{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.mut{color:var(--mut)}.small{font-size:14px}
+/* Kopf */
+header{position:relative;background:radial-gradient(120% 90% at 78% 60%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;padding-top:clamp(30px,4vw,56px)}
+.hero .txt{padding-bottom:clamp(40px,5vw,72px)}
+.date{display:inline-flex;align-items:center;gap:10px;color:var(--acc2);font-weight:600;margin-bottom:16px}
+.date::before{content:"";width:28px;height:2px;background:currentColor}
+.lead{font-size:19px;line-height:1.5;margin-top:18px;max-width:34em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.pic{position:relative;aspect-ratio:400/430;width:100%;max-height:470px;justify-self:center}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* Reiter */
+.tabbar{background:var(--bg2);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.tabbar{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg2) 88%,transparent)}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:inline-flex;align-items:center;gap:9px;font:600 15px "Public Sans",sans-serif;min-height:46px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.tabs button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button:hover{color:var(--ink);border-color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{padding:clamp(28px,4vw,52px) 0 clamp(36px,5vw,64px);min-height:62vh}
+.panel[hidden]{display:none}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;margin-bottom:24px}
+.phead p{margin:0}
+.intro{font-size:18px;max-width:58ch;margin-bottom:24px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* Karten */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent) inset,0 10px 30px -18px rgba(0,0,0,.6)}
+.card::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),transparent)}
+.k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--acc2);font-weight:600;margin-bottom:8px}
+.k i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc2);font-style:normal;font-size:12px}
+.flow{position:relative}
+@media(min-width:861px){.flow .card:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--bg2);color:var(--acc2);font-size:13px;z-index:1}}
+ul.pts{margin:0;padding:0;list-style:none}
+ul.pts li{position:relative;padding:7px 0 7px 22px;font-size:16px;line-height:1.45;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+ul.pts li:first-child{border-top:0}
+ul.pts li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;background:linear-gradient(135deg,var(--glass),transparent);clip-path:polygon(0 30%,70% 0,100% 85%,35% 100%)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fig{padding:20px 20px 18px;border-left:1px solid var(--line)}
+.fig:first-child{border-left:0}
+.fig b{display:block;font:600 clamp(30px,3.6vw,44px)/1 Newsreader,Georgia,serif;white-space:nowrap;color:var(--ink)}
+.fig span{font-size:14px;color:var(--mut);display:block;margin-top:8px}
+.note{margin-top:16px;padding:16px 20px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 14%,var(--card)),var(--card));border:1px solid var(--line);font-size:16px}
+.note b{font-weight:600}
+/* Zeitleiste */
+.filt{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.filt button{font:600 14px "Public Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--mut);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.navb button,.claim button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.navb button:disabled{opacity:.35;cursor:default}
+.rail{position:relative;display:flex;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.dot{position:relative;flex:1 0 104px;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start;min-height:76px;text-align:left;padding:28px 10px 6px 0;border:0;background:transparent;color:var(--mut);cursor:pointer;font:600 14px/1.3 "Public Sans",sans-serif}
+.dot::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+.dot.past::before,.dot[aria-selected=true]::before{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.dot::after{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:2px solid var(--mut)}
+.dot.hof::after{border-color:var(--acc2)}
+.dot.past::after{background:var(--acc);border-color:var(--acc)}
+.dot[aria-selected=true]{color:var(--ink)}
+.dot[aria-selected=true]::after{width:18px;height:18px;top:2px;left:-2px;background:var(--acc2);border-color:var(--bg2);box-shadow:0 0 0 2px var(--acc2),0 0 16px var(--acc)}
+.dot small{display:block;font-weight:400;font-size:13px}
+.stage{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px);min-height:220px;background:radial-gradient(80% 120% at 0% 0%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 60%),var(--card)}
+.when{font:600 clamp(30px,3.6vw,42px)/1.04 Newsreader,Georgia,serif}
+.tag{display:inline-block;font-size:13px;margin-top:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.tag.h{border-color:var(--acc2);color:var(--acc2)}
+.stage p{font-size:17px}
+.navb{display:flex;gap:10px;margin-top:14px;align-items:center}
+.navb span{color:var(--mut);font-size:14px;margin-left:auto}
+/* Hof */
+.hofg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.plate{position:relative;border-radius:6px;padding:30px 26px 22px;text-align:center;font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.45;color:#e9e4da;background:radial-gradient(120% 80% at 30% 20%,#5a5650,#3b3833 70%),#45423d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 8px rgba(0,0,0,.12),0 18px 40px -20px rgba(0,0,0,.7);text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)}
+.plate small{display:block;font:14px "Public Sans",sans-serif;color:#bdb6aa;margin-top:16px;text-shadow:none}
+.torah{margin-top:16px}
+/* Behauptungen */
+.claim{display:flex;flex-direction:column;gap:14px}
+.claim q{font:600 22px/1.28 Newsreader,Georgia,serif;quotes:"„" "“" "‚" "‘"}
+.claim .ans{border-top:1px solid var(--line);padding-top:12px;font-size:16px}
+.claim .ans b{color:var(--acc2)}
+.claim button{align-self:flex-start}
+.claim button[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.close{display:flex;gap:18px;align-items:center;margin-top:28px;padding:22px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.close svg{flex:none;width:34px;height:52px}
+.close p{font-family:Newsreader,Georgia,serif;font-size:23px;line-height:1.35;margin:0;max-width:48ch}
+.cbtn{font:600 14px "Public Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.qbar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-bottom:16px}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.qcard{max-width:760px;padding:26px}
+.qcard .qq{font:600 clamp(22px,2.6vw,28px)/1.25 Newsreader,Georgia,serif;margin:0 0 18px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:500 16px/1.4 "Public Sans",sans-serif;min-height:52px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--mut)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#4fa37a;background:color-mix(in srgb,#4fa37a 18%,var(--bg2))}
+.opt.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg2))}
+.why{margin:16px 0 0;font-size:16px;color:var(--mut)}
+.qnav{display:flex;justify-content:flex-end;margin-top:16px}
+.big{font:600 clamp(48px,8vw,80px)/1 Newsreader,Georgia,serif;margin:0 0 6px}
+/* Tora */
+.scroll-wrap{display:flex;align-items:center;justify-content:center;height:170px;margin:6px 0 14px;cursor:pointer}
+.roll{position:relative;width:22px;height:150px;border-radius:10px;background:linear-gradient(90deg,#e9dfc8,#fbf5e6 40%,#cfc2a3);box-shadow:inset -2px 0 3px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.6,.05,.2,1);z-index:1}
+.roll::before,.roll::after{content:"";position:absolute;left:50%;width:8px;height:16px;margin-left:-4px;background:linear-gradient(90deg,#5a3a22,#8b5e3c,#4a2f1b);border-radius:3px}
+.roll::before{top:-14px}.roll::after{bottom:-14px}
+.roll i{position:absolute;left:50%;top:-22px;width:16px;height:9px;margin-left:-8px;border-radius:50%;background:#7a4f30;box-shadow:0 178px 0 #7a4f30}
+.parch{height:140px;width:0;overflow:hidden;background:linear-gradient(180deg,#f7efd9,#efe3c4);box-shadow:inset 0 0 12px rgba(120,90,40,.25);transition:width .9s cubic-bezier(.6,.05,.2,1)}
+.scroll-wrap[data-open=true] .parch{width:min(240px,62vw)}
+.cols{display:flex;gap:12px;padding:12px 14px;width:min(240px,62vw);height:100%;direction:rtl}
+.col{flex:1;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(40,30,20,.55) 7px 8.5px);opacity:0;transition:opacity .6s .6s;position:relative}
+.scroll-wrap[data-open=true] .col{opacity:.8}
+.heb{position:absolute;top:-4px;right:0;left:0;text-align:center;font:600 15px/1 "Times New Roman",serif;color:#2a1d12;background:#f6eed8}
+.tbtn{margin-bottom:12px}
+.tinfo{font-size:15px;color:var(--mut);animation:rise .5s both}
+/* Kerze */
+.candle{flex:none;border:0;background:none;padding:0;cursor:pointer;width:60px;height:110px;border-radius:12px}
+.candle svg{width:100%;height:100%;overflow:visible}
+.candle .flame{opacity:0;transform-origin:30px 38px;transform:scale(.3);transition:opacity .5s,transform .5s}
+.candle .halo{opacity:0;transition:opacity 1s}
+[data-lit=true] .candle .flame{opacity:1;transform:none;animation:flame 1.8s ease-in-out infinite alternate .5s}
+[data-lit=true] .candle .halo{opacity:.22;animation:flick 3s ease-in-out infinite}
+[data-lit=true].close{background:radial-gradient(60% 140% at 0% 50%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),var(--card)}
+@keyframes flame{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.06) skewX(2deg)}100%{transform:scale(1.03,.97) skewX(-2deg)}}
+.clbl{font:14px "Public Sans",sans-serif!important;color:var(--mut);margin-top:8px!important}
+.close>div{display:grid}
+/* Bewegung */
+.panel:not([hidden]) .card,.panel:not([hidden]) .fig,.panel:not([hidden]) .plate,.panel:not([hidden]) .note{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.stage.swap>*{animation:slide .45s cubic-bezier(.2,.7,.2,1) both}.stage.swap>*:nth-child(2){animation-delay:.06s}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.ans{animation:rise .4s both}
+.opt.right{animation:pop .4s}.opt.wrong{animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.02)}}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ember{transform-box:fill-box;animation:ember var(--d,6s) linear infinite;animation-delay:var(--dl,0s);opacity:0}
+@keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}80%{opacity:.5}100%{transform:translate(var(--dx,0),-300px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ember{display:none}.roll,.parch,.col{transition:none}.panel:not([hidden]) .card,.panel:not([hidden]) .fig,.panel:not([hidden]) .plate,.panel:not([hidden]) .note,.stage.swap>*,.ans,.opt.right,.opt.wrong,[data-lit=true] .candle .flame,.tinfo{animation:none}}
+footer{padding:28px 0 40px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.grid,.hofg{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.pic{max-height:260px;order:-1;margin-bottom:-10px}.hero .txt{padding-bottom:30px}.grid.two{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr);gap:10px}.lead{font-size:17px}.close p{font-size:20px}}
+@keyframes fall{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+.shard{animation:fall 1.2s ease-out both}
+@keyframes flick{0%,100%{opacity:.9}50%{opacity:.65}}
+.glow{animation:flick 4s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel:not([hidden]) .in{animation:rise .3s ease-out}
+@media(prefers-reduced-motion:reduce){.shard,.glow,.panel:not([hidden]) .in{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in hero">
+    <div class="txt">
+      <p class="date">9. auf 10. November 1938</p>
+      <h1>Die Pogromnacht – <em>im Reich und in Hof</em></h1>
+      <p class="lead">Synagogen brannten, Geschäfte wurden zerschlagen, jüdische Menschen verhaftet und ermordet – überall in Deutschland. Auch in Hof an der Saale.</p>
+    </div>
+    <div class="pic" aria-label="Zeichnung: ein Rundbogenfenster in einer Ziegelwand mit zerbrochenem Glas, Feuerschein dahinter, Scherben am Boden" role="img"><svg id="art" viewBox="0 0 400 430" preserveAspectRatio="xMidYMax meet"></svg></div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="in"><div class="tabs" role="tablist" aria-label="Kapitel">
+    <button role="tab" id="t-ueberblick" aria-controls="p-ueberblick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Überblick</button>
+    <button role="tab" id="t-zeitleiste" aria-controls="p-zeitleiste"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Zeitleiste</button>
+    <button role="tab" id="t-hof" aria-controls="p-hof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10l7-5 7 5v10M10 20v-5h4v5"/></svg>Hof 1938</button>
+    <button role="tab" id="t-pruefen" aria-controls="p-pruefen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/><circle cx="12" cy="12" r="9"/></svg>Behauptungen</button>
+    <button role="tab" id="t-erinnern" aria-controls="p-erinnern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.5 2 2 3.2 2 4.3a2 2 0 0 1-4 0C10 6.2 10.5 5 12 3zM9 11h6v10H9z"/></svg>Erinnern</button>
+    <button role="tab" id="t-quiz" aria-controls="p-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Quiz</button>
+  </div></div>
+</div>
+
+<section class="panel" id="p-ueberblick" role="tabpanel" aria-labelledby="t-ueberblick">
+  <div class="in">
+    <div class="phead"><h2>Was war die Pogromnacht?</h2></div>
+    <p class="intro">Vom 9. auf den 10. November 1938 organisierte das NS-Regime im ganzen Deutschen Reich Gewalt gegen Jüdinnen und Juden. Aus Ausgrenzung wurde offene, staatlich gelenkte Verfolgung.</p>
+    <div class="grid flow">
+      <div class="card"><div class="k"><i>1</i>Vorwand</div><h3>Schüsse in Paris</h3><ul class="pts">
+        <li><b>7. Nov.:</b> Herschel Grynszpan (17) schießt auf den Diplomaten Ernst vom Rath</li>
+        <li>Grund: Seine Familie war kurz zuvor mit ca. 17.000 polnischen Juden aus Deutschland abgeschoben worden</li>
+        <li><b>9. Nov.:</b> vom Rath stirbt</li></ul></div>
+      <div class="card"><div class="k"><i>2</i>Befehl</div><h3>Hetze in München</h3><ul class="pts">
+        <li>NS-Führung feiert den Jahrestag des Hitlerputsches 1923</li>
+        <li><b>Goebbels</b> hält eine Hetzrede</li>
+        <li>Partei, SA und SS geben noch nachts Befehle durchs Land</li>
+        <li>Feuerwehr schützt nur „arische“ Nachbarhäuser</li></ul></div>
+      <div class="card"><div class="k"><i>3</i>Folgen</div><h3>Die Opfer zahlen</h3><ul class="pts">
+        <li>Männer kommen in die KZ Dachau, Buchenwald, Sachsenhausen</li>
+        <li>„Sühneleistung“: <b>1 Milliarde Reichsmark</b></li>
+        <li>Ausschluss aus dem Wirtschaftsleben</li>
+        <li>Massenflucht – wer blieb, wurde später meist deportiert</li></ul></div>
+    </div>
+    <div class="figs">
+      <div class="fig"><b>≈ <span data-n="1400">1.400</span></b><span>Synagogen und Betsäle zerstört oder beschädigt</span></div>
+      <div class="fig"><b>&gt; <span data-n="7000">7.000</span></b><span>jüdische Geschäfte verwüstet</span></div>
+      <div class="fig"><b>≈ <span data-n="30000">30.000</span></b><span>Männer in KZ verschleppt</span></div>
+      <div class="fig"><b>bis <span data-n="1500">1.500</span></b><span>Tote, mit den Haftfolgen (Schätzung)</span></div>
+    </div>
+    <div class="note"><b>Zum Begriff:</b> „Reichskristallnacht“ war ein NS-Wort und verharmlost – als ginge es nur um Glas. Heute: <b style="display:inline">Novemberpogrome 1938</b> oder <b style="display:inline">Reichspogromnacht</b>.</div>
+  </div>
+</section>
+
+<section class="panel" id="p-zeitleiste" role="tabpanel" aria-labelledby="t-zeitleiste" hidden>
+  <div class="in">
+    <div class="phead"><h2>Vom Schuss in Paris bis heute</h2>
+      <div class="filt" role="group" aria-label="Ereignisse filtern">
+        <button data-f="all" aria-pressed="true">Alles</button>
+        <button data-f="reich" aria-pressed="false">Deutsches Reich</button>
+        <button data-f="hof" aria-pressed="false">Nur Hof</button>
+      </div></div>
+    <div class="rail" id="rail" role="tablist" aria-label="Zeitpunkte"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="navb"><button id="prev">← Zurück</button><button id="next">Weiter →</button><span id="pos"></span></div>
+  </div>
+</section>
+
+<section class="panel" id="p-hof" role="tabpanel" aria-labelledby="t-hof" hidden>
+  <div class="in">
+    <div class="phead"><h2>Hof, 10. November 1938</h2><p class="mut">Synagoge Hallstraße 9</p></div>
+    <div class="hofg">
+      <div class="grid two">
+        <div class="card"><div class="k">Vorher</div><h3>Eine junge Gemeinde</h3><ul class="pts">
+          <li>Jüdisches Leben erst wieder ab dem 19. Jh.</li>
+          <li>Lange Betsaal im Hinterhaus Ludwigstraße</li>
+          <li><b>1925:</b> Kauf eines Bahnhofsnebengebäudes, Hallstraße 9</li>
+          <li><b>18. Sept. 1927:</b> Einweihung der Synagoge</li></ul></div>
+        <div class="card"><div class="k">Die Nacht</div><h3>Zerstörung</h3><ul class="pts">
+          <li>Frühmorgens: <b>SS und SA</b> dringen ein</li>
+          <li>Einrichtung zertrümmert – <b>Hunderte schauen zu</b></li>
+          <li>Reste und Kultgegenstände auf einem Sportplatz verbrannt</li></ul></div>
+        <div class="card"><div class="k">Die Menschen</div><h3>Verhaftet</h3><ul class="pts">
+          <li>Jüdische Hofer aus Wohnungen geholt</li>
+          <li>Männer ins Landgerichtsgefängnis Hof</li>
+          <li><b>17. Nov.:</b> 54 Gefangene aus Hof und Umgebung sollen nach Dachau</li></ul></div>
+        <div class="card"><div class="k">Danach</div><h3>Das Ende der Gemeinde</h3><ul class="pts">
+          <li><b>Dez. 1938:</b> Synagoge abgerissen</li>
+          <li><b>Bis 1940:</b> fast alle jüdischen Hofer geflohen oder vertrieben</li>
+          <li>Haupttäter nach dem Krieg zu Geld- und Haftstrafen verurteilt</li></ul></div>
+      </div>
+      <div>
+        <div class="plate">Hier stand von 1927 bis 1938 die Synagoge der jüdischen Gemeinde&nbsp;Hof&nbsp;…<small>Anfang der Gedenktafel an der Hallstraße, seit 1983</small></div>
+        <div class="card torah"><div class="k">Ein Lichtblick</div><h3>Die gerettete Torarolle</h3>
+          <div class="scroll-wrap" id="torah" data-open="false">
+            <div class="roll l"><i></i></div>
+            <div class="parch"><div class="cols"><div class="col"><span class="heb" lang="he">בְּרֵאשִׁית</span></div><div class="col"></div><div class="col"></div></div></div>
+            <div class="roll r"><i></i></div>
+          </div>
+          <button class="cbtn tbtn" id="tbtn" aria-expanded="false">Rolle öffnen</button>
+          <p class="tinfo" id="tinfo" hidden>Eine Torarolle enthält die fünf Bücher Mose, von Hand auf Pergament geschrieben – das Heiligste einer Synagoge. Sie beginnt mit dem Wort <i lang="he">Bereschit</i>: „Im Anfang“.</p>
+          <p style="font-size:16px;margin:0">Ein neunjähriges christliches Mädchen zog unbemerkt eine Torarolle aus dem Feuer und versteckte sie. Heute steht sie im Toraschrein der Hofer Synagoge.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-pruefen" role="tabpanel" aria-labelledby="t-pruefen" hidden>
+  <div class="in">
+    <div class="phead"><h2>Behauptungen prüfen</h2><p class="mut">Erst selbst überlegen – dann aufdecken.</p></div>
+    <div class="grid two" id="claims"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-erinnern" role="tabpanel" aria-labelledby="t-erinnern" hidden>
+  <div class="in">
+    <div class="phead"><h2>Erinnern in Hof heute</h2></div>
+    <div class="grid">
+      <div class="card"><div class="k">Seit 1983</div><h3>Gedenktafel</h3><ul class="pts">
+        <li>An der Hallstraße, am Ort der Synagoge</li>
+        <li>Jedes Jahr Gedenkstunde um den 9. November</li></ul></div>
+      <div class="card"><div class="k">Seit 1945</div><h3>Neues jüdisches Leben</h3><ul class="pts">
+        <li>1945: Überlebende gründen eine Gemeinde</li>
+        <li>1990er: starkes Wachstum, v. a. durch Zuwanderung aus der früheren Sowjetunion</li>
+        <li><b>1998:</b> Gemeindezentrum mit Betsaal in Moschendorf</li></ul></div>
+      <div class="card"><div class="k">Projekt der Stadt</div><h3>Schicksale jüdischer Hofer</h3><ul class="pts">
+        <li>Erzählt die Lebenswege einzelner Familien</li>
+        <li>Granitstelen markieren Wohn- und Geschäftsorte in der Innenstadt</li></ul></div>
+    </div>
+    <div class="close" id="candle" data-lit="false"><button class="candle" id="cbtn" aria-label="Gedenkkerze anzünden" aria-pressed="false"><svg viewBox="0 0 60 110" aria-hidden="true"><ellipse class="halo" cx="30" cy="30" rx="30" ry="30" fill="var(--acc)"/><g class="flame"><path d="M30 8c7 10 10 15 10 20a10 10 0 0 1-20 0c0-5 3-10 10-20z" fill="var(--acc2)"/><path d="M30 20c3 5 4 7 4 9a4 4 0 0 1-8 0c0-2 1-4 4-9z" fill="#fff3d6"/></g><line x1="30" y1="38" x2="30" y2="46" stroke="var(--mut)" stroke-width="2"/><rect x="16" y="46" width="28" height="60" rx="3" fill="var(--ink)" opacity=".9"/><path d="M16 50q7 5 14 0t14 0" fill="none" stroke="var(--bg)" stroke-opacity=".25" stroke-width="2"/></svg></button><div><p><p>Die Pogromnacht geschah nicht irgendwo – sondern in der eigenen Straße, vor den Augen der Nachbarn.</p><p class="clbl" id="clbl">Tippe auf die Kerze, um eine Gedenkkerze anzuzünden.</p></div></div>
+  </div>
+</section>
+
+<section class="panel" id="p-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+  <div class="in">
+    <div class="phead"><h2>Quiz: Was weißt du noch?</h2><p class="mut" id="qmeta"></p></div>
+    <div class="qbar"><i id="qprog"></i></div>
+    <div class="card qcard" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <p style="max-width:none">Quellen: Haus der Bayerischen Geschichte, „Jüdisches Leben in Bayern“ (<a href="https://hdbg.eu/juedisches_leben/synagoge/hof/411">Synagoge Hof</a>, <a href="https://hdbg.eu/juedisches_leben/gemeinde/hof/412">Gemeinde Hof</a>); <a href="https://www.alemannia-judaica.de/hof_synagoge.htm">Alemannia Judaica</a>; Stadt Hof, <a href="https://schicksale-juedischer-hofer.de/die-novemberpogrome-reichskristallnacht/">Schicksale jüdischer Hofer</a>. Allgemeine Zahlen nach Bundeszentrale für politische Bildung. Einzelne Angaben (Uhrzeiten, Zahl der Verhafteten) weichen zwischen den Quellen leicht ab.</p>
+  </div>
+</footer>
+
+<script>
+{
+const EV=[
+ {d:"7. Nov. 1938",s:"Paris",t:"reich",h:"Die Schüsse in Paris",x:"Herschel Grynszpan verletzt den Diplomaten Ernst vom Rath. Die NS-Propaganda macht daraus sofort einen Angriff „des Judentums“ auf Deutschland."},
+ {d:"9. Nov., abends",s:"München",t:"reich",h:"Goebbels’ Hetzrede",x:"Vom Rath ist tot. Im Alten Rathaus hetzt Goebbels vor Parteiführern: Die Partei soll nicht offiziell organisieren – aber handeln. Noch in der Nacht laufen Befehle an SA und SS."},
+ {d:"9./10. Nov., Nacht",s:"ganzes Reich",t:"reich",h:"Synagogen brennen",x:"In Städten und Dörfern werden Synagogen angezündet, Wohnungen und Geschäfte verwüstet, Menschen geschlagen und getötet. Die Feuerwehr löscht nur, wenn Nachbarhäuser in Gefahr sind."},
+ {d:"10. Nov., früh",s:"Hof",t:"hof",h:"Angriff auf die Hofer Synagoge",x:"SS- und SA-Männer dringen in die Synagoge in der Hallstraße ein und zerschlagen die Einrichtung, Hunderte schauen zu. Reste und Kultgegenstände werden auf einem Sportplatz verbrannt. Ein neunjähriges Mädchen rettet heimlich eine Torarolle."},
+ {d:"10. Nov.",s:"Hof",t:"hof",h:"Verhaftungen",x:"Jüdische Hoferinnen und Hofer werden aus ihren Wohnungen geholt. Männer kommen ins Landgerichtsgefängnis Hof, später auch Gefangene aus dem Umland."},
+ {d:"10.–16. Nov.",s:"ganzes Reich",t:"reich",h:"Massenverhaftungen",x:"Rund 30.000 jüdische Männer werden in die KZ Dachau, Buchenwald und Sachsenhausen verschleppt. Freigelassen wird oft nur, wer seine Auswanderung zusagt."},
+ {d:"12. Nov.",s:"Berlin",t:"reich",h:"Die Opfer sollen zahlen",x:"Göring verkündet eine „Sühneleistung“ von einer Milliarde Reichsmark. Jüdinnen und Juden werden aus dem Wirtschaftsleben ausgeschlossen, Versicherungsleistungen zieht der Staat ein."},
+ {d:"17. Nov.",s:"Hof",t:"hof",h:"Transport Richtung Dachau",x:"54 Gefangene aus Hof und Umgebung sollen per Zug ins KZ Dachau gebracht werden. Wie viele Hofer Juden genau dort ankamen, lässt sich laut den Quellen nicht sicher sagen."},
+ {d:"Dez. 1938",s:"Hof",t:"hof",h:"Abriss",x:"Das beschädigte Synagogengebäude in der Hallstraße wird abgerissen. Bis 1940 haben fast alle jüdischen Hofer die Stadt verlassen."},
+ {d:"1983",s:"Hof",t:"hof",h:"Gedenktafel",x:"An der Hallstraße wird eine Tafel angebracht: „Hier stand von 1927 bis 1938 die Synagoge …“. Seither gibt es dort jährliche Gedenkstunden."},
+ {d:"1998",s:"Hof",t:"hof",h:"Neuer Betsaal",x:"Die wieder gewachsene jüdische Gemeinde eröffnet ihr Zentrum in Moschendorf. Im Toraschrein: die 1938 gerettete Torarolle."}
+];
+const CL=[
+ {q:"Das war ein spontaner Ausbruch von Volkszorn.",a:"<b>Falsch.</b> So stellte es die NS-Propaganda dar. Die Befehle kamen von Partei, SA und SS – in Hof waren es SS- und SA-Männer. Viele schauten zu, manche machten mit."},
+ {q:"Es ging vor allem um Sachschäden – deshalb ‚Kristallnacht‘.",a:"<b>Falsch.</b> Der Name verharmlost. Menschen wurden geschlagen, gedemütigt, ermordet und zu Zehntausenden in KZ verschleppt."},
+ {q:"In kleineren Städten wie Hof ist kaum etwas passiert.",a:"<b>Falsch.</b> Auch in Hof wurde die Synagoge verwüstet und abgerissen, jüdische Bürger wurden verhaftet. Die Gewalt fand fast überall statt."},
+ {q:"Nach dem Krieg wurde niemand dafür bestraft.",a:"<b>Nicht ganz.</b> In Hof wurden die Haupttäter verurteilt. Insgesamt blieben aber viele Täter unbestraft oder bekamen milde Urteile."}
+];
+
+/* Reiter */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(root){root.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,fmt=v=>Math.round(v).toLocaleString('de-DE');if(RM){el.textContent=fmt(n);return}const t0=performance.now(),D=1400;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(n*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
+const ids=tabs.map(t=>t.getAttribute('aria-controls'));const P=h=>'p-'+h;
+function show(id,focus){
+ if(!ids.includes(id))id=ids[0];
+ tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+ ids.forEach(x=>document.getElementById(x).hidden=x!==id);
+ const pn=document.getElementById(id);pn.querySelectorAll('.card,.fig,.plate,.note').forEach((c,k)=>c.style.setProperty('--i',k));
+ if(id==='p-ueberblick')countUp(pn);
+}
+tabs.forEach((t,k)=>{
+ t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');const h=id.slice(2);if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);show(id)});
+ t.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight')n=(k+1)%tabs.length;if(e.key==='ArrowLeft')n=(k-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].click();tabs[n].focus()}});
+});
+window.addEventListener('hashchange',()=>show(P(location.hash.slice(1))));
+show(P(location.hash.slice(1)));
+
+
+
+/* Tora */
+const tw=document.getElementById('torah'),tb=document.getElementById('tbtn'),ti=document.getElementById('tinfo');
+const tt=()=>{const o=tw.dataset.open!=='true';tw.dataset.open=o;tb.textContent=o?'Rolle schließen':'Rolle öffnen';tb.setAttribute('aria-expanded',o);ti.hidden=!o};
+tb.onclick=tt;tw.onclick=tt;
+/* Kerze */
+const cd=document.getElementById('candle'),cb=document.getElementById('cbtn'),cl=document.getElementById('clbl');
+cb.onclick=()=>{const o=cd.dataset.lit!=='true';cd.dataset.lit=o;cb.setAttribute('aria-pressed',o);cb.setAttribute('aria-label',o?'Gedenkkerze löschen':'Gedenkkerze anzünden');cl.textContent=o?'Du hast eine Kerze angezündet – zum Gedenken an die jüdischen Hoferinnen und Hofer.':'Tippe auf die Kerze, um eine Gedenkkerze anzuzünden.'};
+
+/* Quiz */
+const QZ=[
+ {q:"Wann fanden die Novemberpogrome statt?",o:["30. Januar 1933","9./10. November 1938","1. September 1939","20. Januar 1942"],r:1,w:"In der Nacht vom 9. auf den 10. November 1938 – und am Tag danach."},
+ {q:"Welches Ereignis nutzten die Nationalsozialisten als Vorwand?",o:["Den Reichstagsbrand","Die Schüsse auf den Diplomaten Ernst vom Rath in Paris","Den Beginn des Zweiten Weltkriegs","Die Olympischen Spiele"],r:1,w:"Herschel Grynszpan schoss am 7. November in Paris auf vom Rath, der am 9. November starb."},
+ {q:"Wer hielt am Abend des 9. November in München die Hetzrede?",o:["Adolf Hitler","Hermann Göring","Joseph Goebbels","Heinrich Himmler"],r:2,w:"Goebbels hetzte vor Parteiführern im Alten Rathaus – danach liefen die Befehle an SA und SS."},
+ {q:"Warum ist das Wort „Reichskristallnacht“ problematisch?",o:["Es ist zu lang","Es verharmlost die Gewalt, als ginge es nur um Glas","Es stammt aus der DDR","Es bezeichnet nur Ereignisse in Berlin"],r:1,w:"Es war ein NS-Wort. Heute sagt man Novemberpogrome 1938 oder Reichspogromnacht."},
+ {q:"Wo stand die Hofer Synagoge, die 1938 zerstört wurde?",o:["In der Ludwigstraße","In der Hallstraße 9","In Moschendorf","Am Maxplatz"],r:1,w:"Hallstraße 9, eingeweiht 1927. In der Ludwigstraße lag der frühere Betsaal, in Moschendorf ist das heutige Zentrum."},
+ {q:"Wer verwüstete die Synagoge in Hof?",o:["Die Feuerwehr","Soldaten der Wehrmacht","SS- und SA-Männer","Niemand – sie brannte durch einen Unfall"],r:2,w:"SS- und SA-Männer – während Hunderte zuschauten."},
+ {q:"Was geschah mit der Einrichtung und den heiligen Gegenständen?",o:["Sie kamen ins Museum","Sie wurden auf einem Sportplatz verbrannt","Sie wurden der Gemeinde zurückgegeben","Sie wurden versteigert"],r:1,w:"Die Reste wurden auf einen Sportplatz gefahren und dort verbrannt."},
+ {q:"Wie viele jüdische Männer wurden im ganzen Reich in KZ verschleppt?",o:["etwa 3.000","etwa 30.000","etwa 300.000","etwa 1.400"],r:1,w:"Rund 30.000 Männer kamen nach Dachau, Buchenwald und Sachsenhausen."},
+ {q:"Wer musste die „Sühneleistung“ von einer Milliarde Reichsmark zahlen?",o:["Die Täter","Die Versicherungen","Die jüdische Bevölkerung","Die Stadt Hof"],r:2,w:"Die Opfer sollten zahlen – ein weiterer Schritt der Ausplünderung."},
+ {q:"Was wurde aus der Torarolle, die ein Mädchen 1938 rettete?",o:["Sie ging verloren","Sie steht heute im Toraschrein der Hofer Synagoge","Sie liegt in einem Museum in Berlin","Sie wurde nach Israel gebracht"],r:1,w:"Ein neunjähriges christliches Mädchen rettete sie unbemerkt aus dem Feuer."}
+];
+let qi=0,qs=0,qa=false;
+const qel=document.getElementById('quiz'),qm=document.getElementById('qmeta'),qp=document.getElementById('qprog');
+function qrender(){
+ qp.style.width=(qi/QZ.length*100)+'%';
+ if(qi>=QZ.length){
+  qm.textContent='Fertig';
+  const msg=qs>=8?'Sehr gut – du hast die Inhalte verstanden.':qs>=5?'Schon ordentlich. Schau dir die Reiter noch einmal an.':'Lies die Reiter noch einmal in Ruhe und versuch es erneut.';
+  qel.innerHTML=`<p class="big">${qs} / ${QZ.length}</p><p>${msg}</p><div class="qnav" style="justify-content:flex-start"><button class="cbtn" id="qre">Nochmal versuchen</button></div>`;
+  document.getElementById('qre').onclick=()=>{qi=0;qs=0;qrender()};return}
+ const q=QZ[qi];qa=false;
+ qm.textContent=`Frage ${qi+1} von ${QZ.length} · ${qs} richtig`;
+ qel.innerHTML=`<p class="qq">${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="qafter"></div>`;
+}
+qel.addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(b&&!qa){
+  qa=true;const q=QZ[qi],k=+b.dataset.k;
+  qel.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.r)x.classList.add('right');else if(j===k)x.classList.add('wrong')});
+  if(k===q.r)qs++;
+  qm.textContent=`Frage ${qi+1} von ${QZ.length} · ${qs} richtig`;
+  document.getElementById('qafter').innerHTML=`<p class="why">${k===q.r?'Richtig. ':'Nicht ganz. '}${q.w}</p><div class="qnav"><button class="cbtn" id="qn">${qi<QZ.length-1?'Nächste Frage →':'Ergebnis anzeigen'}</button></div>`;
+  document.getElementById('qn').focus({preventScroll:true});return}
+ if(e.target.id==='qn'){qi++;qrender()}
+});
+qrender();
+
+/* Zeitleiste */
+const rail=document.getElementById('rail'),stage=document.getElementById('stage'),pos=document.getElementById('pos');
+let f='all',i=0;
+const list=()=>EV.filter(e=>f==='all'||e.t===f);
+function render(){
+ const L=list();if(i>=L.length)i=0;
+ rail.innerHTML=L.map((e,k)=>`<button class="dot ${e.t==='hof'?'hof':''} ${k<i?'past':''}" role="tab" aria-selected="${k===i}" data-k="${k}">${e.d}<small>${e.s}</small></button>`).join('');
+ const e=L[i];
+ stage.innerHTML=`<div><div class="when">${e.d}</div><span class="tag ${e.t==='hof'?'h':''}">${e.t==='hof'?'Hof':'Deutsches Reich'} · ${e.s}</span></div><div><h3>${e.h}</h3><p style="margin:0">${e.x}</p></div>`;
+ stage.classList.remove('swap');void stage.offsetWidth;stage.classList.add('swap');
+ pos.textContent=`${i+1} von ${L.length}`;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===L.length-1;
+ const a=rail.querySelector('[aria-selected=true]');if(a&&rail.clientWidth)rail.scrollTo({left:a.offsetLeft-rail.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
+}
+rail.addEventListener('click',ev=>{const b=ev.target.closest('.dot');if(b){i=+b.dataset.k;render()}});
+document.getElementById('prev').onclick=()=>{if(i>0){i--;render()}};
+document.getElementById('next').onclick=()=>{if(i<list().length-1){i++;render()}};
+rail.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'&&i<list().length-1){i++;render();rail.querySelector('[aria-selected=true]').focus()}if(ev.key==='ArrowLeft'&&i>0){i--;render();rail.querySelector('[aria-selected=true]').focus()}});
+document.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{f=b.dataset.f;i=0;document.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+
+/* Behauptungen */
+const cw=document.getElementById('claims');
+cw.innerHTML=CL.map((c,k)=>`<div class="card claim"><q>${c.q}</q><button aria-expanded="false" data-k="${k}">Aufdecken</button><div class="ans" hidden>${c.a}</div></div>`).join('');
+cw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.nextElementSibling,o=a.hidden;a.hidden=!o;b.textContent=o?'Verbergen':'Aufdecken';b.setAttribute('aria-expanded',o)});
+
+/* Bild: Ziegelwand, Rundbogenfenster, zerbrochen */
+const svg=document.getElementById('art');
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pts=p=>p.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ');
+const cx=200,top=36,w=196,hgt=300,Lx=cx-w/2,R=cx+w/2,B=top+hgt,G=372;
+const arch=`M${Lx} ${B} L${Lx} ${top+w/2} A${w/2} ${w/2} 0 0 1 ${R} ${top+w/2} L${R} ${B} Z`;
+let s=`<defs>
+<radialGradient id="fire" cx="50%" cy="80%" r="75%"><stop offset="0" stop-color="var(--acc2)"/><stop offset=".45" stop-color="var(--acc)"/><stop offset="1" stop-color="#2a0f0a"/></radialGradient>
+<radialGradient id="halo" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="var(--acc)" stop-opacity=".45"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient>
+<radialGradient id="fade" cx="50%" cy="50%" r="55%"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+<mask id="wm"><rect width="400" height="430" fill="url(#fade)"/></mask>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg3)"/><stop offset="1" stop-color="var(--bg2)" stop-opacity="0"/></linearGradient>
+<clipPath id="win"><path d="${arch}"/></clipPath></defs>`;
+/* Ziegel */
+let br='';
+for(let r=0;r<20;r++){const y=r*19,off=r%2?-22:0;for(let c=-1;c<10;c++){const x=c*46+off;br+=`<rect x="${x+1}" y="${y+1}" width="44" height="17" rx="1.5" fill="var(--brick)" opacity="${(.45+rnd()*.45).toFixed(2)}"/>`}}
+s+=`<g mask="url(#wm)">${br}</g><ellipse cx="200" cy="200" rx="200" ry="210" fill="url(#halo)" class="glow"/>`;
+/* Laibung + Feuer */
+s+=`<path d="${arch}" transform="translate(200 ${B}) scale(1.12 1.06) translate(-200 -${B})" fill="var(--bg)" opacity=".7"/>`;
+s+=`<path d="${arch}" fill="url(#fire)"/>`;
+s+=`<g clip-path="url(#win)" opacity=".55">`;
+for(let k=0;k<7;k++){const x=Lx+10+rnd()*(w-20),h=60+rnd()*120;s+=`<path class="glow" style="animation-delay:${(rnd()*3).toFixed(1)}s" d="M${x-18} ${B} Q${x-10} ${B-h*.5} ${x} ${B-h} Q${x+10} ${B-h*.5} ${x+18} ${B} Z" fill="var(--acc2)" opacity=".5"/>`}
+s+=`</g>`;
+/* Restglas */
+let g='';
+for(let r=0;r<6;r++)for(let c=0;c<4;c++){
+ if(rnd()<.5)continue;
+ const x=Lx+c*w/4,y=top+r*hgt/6,ww=w/4,hh=hgt/6;
+ g+=`<polygon points="${pts([[x,y],[x+ww,y],[x+ww,y+hh*rnd()],[x+ww*rnd(),y+hh],[x,y+hh*(.4+rnd()*.6)]])}" fill="var(--glass)" opacity="${(.25+rnd()*.3).toFixed(2)}"/>`;
+}
+s+=`<g clip-path="url(#win)">${g}</g><g stroke="#1b1b1d" stroke-width="3.5" fill="none" clip-path="url(#win)">`;
+for(let c=1;c<4;c++)s+=`<line x1="${Lx+c*w/4}" y1="${top}" x2="${Lx+c*w/4}" y2="${B}"/>`;
+for(let r=1;r<6;r++)s+=`<line x1="${Lx}" y1="${top+r*hgt/6}" x2="${R}" y2="${top+r*hgt/6}"/>`;
+s+=`</g><g stroke="#f4efe6" stroke-width="1.1" opacity=".75" clip-path="url(#win)">`;
+const ox=cx+16,oy=top+140;
+for(let k=0;k<16;k++){const a=rnd()*6.28,l=40+rnd()*120,mx=ox+Math.cos(a+.2)*l*.5,my=oy+Math.sin(a+.2)*l*.5;s+=`<polyline fill="none" points="${pts([[ox,oy],[mx,my],[ox+Math.cos(a)*l,oy+Math.sin(a)*l]])}"/>`}
+s+=`</g><path d="${arch}" fill="none" stroke="#d9d3c8" stroke-width="9"/><path d="${arch}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2" transform="translate(3 3)"/>`;
+s+=`<rect x="${Lx-20}" y="${B}" width="${w+40}" height="11" rx="2" fill="#d9d3c8"/><rect x="${Lx-20}" y="${B+11}" width="${w+40}" height="4" fill="#000" opacity=".3"/>`;
+/* Boden + Scherben */
+s+=`<rect x="0" y="${G}" width="400" height="58" fill="url(#floor)" mask="url(#wm)"/><ellipse cx="200" cy="${G+6}" rx="150" ry="10" fill="var(--acc)" opacity=".18"/>`;
+for(let k=0;k<44;k++){
+ const x=30+rnd()*340,y=G+4+rnd()*38,z=4+rnd()*13;
+ s+=`<polygon class="shard" style="animation-delay:${(rnd()*1).toFixed(2)}s" points="${pts([[x,y],[x+z,y+rnd()*z*.4],[x+z*rnd(),y+z*.55]])}" fill="${rnd()<.25?'var(--acc2)':'var(--glass)'}" opacity="${(.45+rnd()*.5).toFixed(2)}"/>`;
+}
+let em='';for(let k=0;k<26;k++){const x=Lx+rnd()*w,y=B-rnd()*120;em+=`<circle class="ember" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+rnd()*1.8).toFixed(1)}" fill="${rnd()<.5?'var(--acc2)':'#ffd9a8'}" style="--d:${(4+rnd()*5).toFixed(1)}s;--dl:${(-rnd()*8).toFixed(1)}s;--dx:${((rnd()-.5)*80).toFixed(0)}px"/>`}
+s+=`<g>${em}</g>`;
+svg.innerHTML=s;
+}
+</script>
+</body>
+</html>
