@@ -121,6 +121,7 @@ ul.pts li::before{content:"";position:absolute;left:2px;top:15px;width:9px;heigh
 .why{margin:16px 0 0;font-size:16px;color:var(--mut)}
 .qnav{display:flex;justify-content:flex-end;margin-top:16px}
 .big{font:600 clamp(48px,8vw,80px)/1 Newsreader,Georgia,serif;margin:0 0 6px}
+
 /* Tora */
 .scroll-wrap{display:flex;align-items:center;justify-content:center;height:170px;margin:6px 0 14px;cursor:pointer}
 .roll{position:relative;width:22px;height:150px;border-radius:10px;background:linear-gradient(90deg,#e9dfc8,#fbf5e6 40%,#cfc2a3);box-shadow:inset -2px 0 3px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.6,.05,.2,1);z-index:1}
@@ -156,6 +157,52 @@ ul.pts li::before{content:"";position:absolute;left:2px;top:15px;width:9px;heigh
 .ember{transform-box:fill-box;animation:ember var(--d,6s) linear infinite;animation-delay:var(--dl,0s);opacity:0}
 @keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}80%{opacity:.5}100%{transform:translate(var(--dx,0),-300px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.ember{display:none}.roll,.parch,.col{transition:none}.panel:not([hidden]) .card,.panel:not([hidden]) .fig,.panel:not([hidden]) .plate,.panel:not([hidden]) .note,.stage.swap>*,.ans,.opt.right,.opt.wrong,[data-lit=true] .candle .flame,.tinfo{animation:none}}
+/* Bildstatistik */
+button.fig{font:inherit;color:inherit;text-align:left;background:transparent;border:0;border-left:1px solid var(--line);cursor:pointer;transition:background .25s}
+button.fig:first-child{border-left:0}
+button.fig:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+button.fig[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 -3px 0 var(--acc2)}
+.viz{margin-top:16px}
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:14px}.vhead h3{margin:0}
+.vgrid{display:grid;grid-template-columns:repeat(var(--c,14),minmax(0,40px));gap:8px}
+@media(max-width:600px){.vgrid{grid-template-columns:repeat(var(--c,14),minmax(0,1fr));gap:3px}}
+.vgrid svg{width:100%;aspect-ratio:1;fill:color-mix(in srgb,var(--acc2) 80%,transparent);stroke:none;animation:pin .45s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:calc(var(--j)*14ms)}
+.vgrid[data-k="2"] svg{fill:var(--glass)}.vgrid[data-k="3"] svg{fill:var(--ink);opacity:.85}
+@keyframes pin{from{opacity:0;transform:scale(.3) translateY(6px)}to{opacity:1;transform:none}}
+/* Zeitleiste Symbole */
+.tic{width:52px;height:52px;fill:none;stroke:var(--acc2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px;display:block}
+.stage.swap .tic *{stroke-dasharray:200;animation:draw 1.1s ease-out both}
+@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+/* Ort im Wandel */
+.place{margin-bottom:16px}
+.pfig{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:6px 0 14px}
+.pfig svg{display:block;width:100%;height:auto}
+.ly{opacity:0;transition:opacity .8s ease}.ly.on{opacity:1}
+.wl{fill:#2e2a24;stroke:var(--mut);stroke-width:2}.wb{fill:#0b0b0d;stroke:var(--mut);stroke-width:2}
+.lit{animation:flick 3s ease-in-out infinite}
+.snow{animation:snow 6s linear infinite;animation-delay:var(--sd)}
+@keyframes snow{from{transform:translateY(-20px)}to{transform:translateY(40px)}}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.steps4::before{content:"";position:absolute;left:12.5%;right:12.5%;top:9px;height:2px;background:var(--line)}
+.steps4 button{position:relative;font:600 14px "Public Sans",sans-serif;background:none;border:0;color:var(--mut);cursor:pointer;padding:0 4px 8px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.steps4 .sd{width:20px;height:20px;border-radius:50%;background:var(--card);border:2px solid var(--mut);transition:all .3s}
+.steps4 button[aria-selected=true]{color:var(--ink)}
+.steps4 button[aria-selected=true] .sd{background:var(--acc2);border-color:var(--acc2);box-shadow:0 0 14px var(--acc)}
+.pcap{font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.4;min-height:3em;margin:4px 0 8px}
+.pcap.swap{animation:rise .45s both}
+/* Wendekarten */
+.flip{perspective:1200px;min-height:230px}
+.fin{position:relative;display:block;width:100%;height:100%;min-height:230px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1);border-radius:16px}
+.flip.on .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:16px;border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:var(--card)}
+.back{transform:rotateY(180deg);background:radial-gradient(90% 90% at 100% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),var(--card)}
+.ft{font-size:13px;font-weight:600;color:var(--acc2)}
+.front q{font:600 22px/1.28 Newsreader,Georgia,serif;quotes:"„" "“" "‚" "‘"}
+.fa{font-size:16.5px;line-height:1.5}.fa b{color:var(--acc2)}
+.fh{margin-top:auto;font-size:14px;color:var(--mut)}
+@media(max-width:600px){.steps4 button{font-size:13px}.pcap{font-size:18px}.flip,.fin{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.vgrid svg,.stage.swap .tic *,.snow,.lit,.pcap.swap{animation:none}.fin,.ly{transition:none}}
 footer{padding:28px 0 40px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 footer a{color:var(--ink)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.grid,.hofg{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}}
@@ -213,12 +260,13 @@ footer a{color:var(--ink)}
         <li>Ausschluss aus dem Wirtschaftsleben</li>
         <li>Massenflucht – wer blieb, wurde später meist deportiert</li></ul></div>
     </div>
-    <div class="figs">
-      <div class="fig"><b>≈ <span data-n="1400">1.400</span></b><span>Synagogen und Betsäle zerstört oder beschädigt</span></div>
-      <div class="fig"><b>&gt; <span data-n="7000">7.000</span></b><span>jüdische Geschäfte verwüstet</span></div>
-      <div class="fig"><b>≈ <span data-n="30000">30.000</span></b><span>Männer in KZ verschleppt</span></div>
-      <div class="fig"><b>bis <span data-n="1500">1.500</span></b><span>Tote, mit den Haftfolgen (Schätzung)</span></div>
+    <div class="figs" role="group" aria-label="Zahl auswählen">
+      <button class="fig" data-v="0" aria-pressed="true"><b>≈ <span data-n="1400">1.400</span></b><span>Synagogen und Betsäle zerstört oder beschädigt</span></button>
+      <button class="fig" data-v="1" aria-pressed="false"><b>&gt; <span data-n="7000">7.000</span></b><span>jüdische Geschäfte verwüstet</span></button>
+      <button class="fig" data-v="2" aria-pressed="false"><b>≈ <span data-n="30000">30.000</span></b><span>Männer in KZ verschleppt</span></button>
+      <button class="fig" data-v="3" aria-pressed="false"><b>bis <span data-n="1500">1.500</span></b><span>Tote, mit den Haftfolgen (Schätzung)</span></button>
     </div>
+    <div class="card viz"><div class="vhead"><h3 id="vt"></h3><span class="mut small" id="vl"></span></div><div class="vgrid" id="vg" aria-hidden="true"></div><p class="mut small" style="margin:10px 0 0">Tippe oben auf eine Zahl, um sie sichtbar zu machen.</p></div>
     <div class="note"><b>Zum Begriff:</b> „Reichskristallnacht“ war ein NS-Wort und verharmlost – als ginge es nur um Glas. Heute: <b style="display:inline">Novemberpogrome 1938</b> oder <b style="display:inline">Reichspogromnacht</b>.</div>
   </div>
 </section>
@@ -240,6 +288,13 @@ footer a{color:var(--ink)}
 <section class="panel" id="p-hof" role="tabpanel" aria-labelledby="t-hof" hidden>
   <div class="in">
     <div class="phead"><h2>Hof, 10. November 1938</h2><p class="mut">Synagoge Hallstraße 9</p></div>
+    <div class="card place">
+      <div class="k">Ein Ort im Wandel · Hallstraße 9</div>
+      <div class="pfig"><svg id="scene" viewBox="0 0 600 290" role="img" aria-label="Illustration der Hallstraße 9 im Wandel der Zeit"></svg></div>
+      <div class="steps4" role="tablist" aria-label="Zeitpunkt wählen" id="steps4"></div>
+      <p class="pcap" id="pcap" aria-live="polite"></p>
+      <p class="mut small" style="margin:0">Illustration – kein originalgetreues Abbild des Gebäudes.</p>
+    </div>
     <div class="hofg">
       <div class="grid two">
         <div class="card"><div class="k">Vorher</div><h3>Eine junge Gemeinde</h3><ul class="pts">
@@ -278,7 +333,7 @@ footer a{color:var(--ink)}
 
 <section class="panel" id="p-pruefen" role="tabpanel" aria-labelledby="t-pruefen" hidden>
   <div class="in">
-    <div class="phead"><h2>Behauptungen prüfen</h2><p class="mut">Erst selbst überlegen – dann aufdecken.</p></div>
+    <div class="phead"><h2>Behauptungen prüfen</h2><p class="mut">Erst selbst überlegen – dann die Karte umdrehen.</p></div>
     <div class="grid two" id="claims"></div>
   </div>
 </section>
@@ -319,17 +374,17 @@ footer a{color:var(--ink)}
 <script>
 {
 const EV=[
- {d:"7. Nov. 1938",s:"Paris",t:"reich",h:"Die Schüsse in Paris",x:"Herschel Grynszpan verletzt den Diplomaten Ernst vom Rath. Die NS-Propaganda macht daraus sofort einen Angriff „des Judentums“ auf Deutschland."},
- {d:"9. Nov., abends",s:"München",t:"reich",h:"Goebbels’ Hetzrede",x:"Vom Rath ist tot. Im Alten Rathaus hetzt Goebbels vor Parteiführern: Die Partei soll nicht offiziell organisieren – aber handeln. Noch in der Nacht laufen Befehle an SA und SS."},
- {d:"9./10. Nov., Nacht",s:"ganzes Reich",t:"reich",h:"Synagogen brennen",x:"In Städten und Dörfern werden Synagogen angezündet, Wohnungen und Geschäfte verwüstet, Menschen geschlagen und getötet. Die Feuerwehr löscht nur, wenn Nachbarhäuser in Gefahr sind."},
- {d:"10. Nov., früh",s:"Hof",t:"hof",h:"Angriff auf die Hofer Synagoge",x:"SS- und SA-Männer dringen in die Synagoge in der Hallstraße ein und zerschlagen die Einrichtung, Hunderte schauen zu. Reste und Kultgegenstände werden auf einem Sportplatz verbrannt. Ein neunjähriges Mädchen rettet heimlich eine Torarolle."},
- {d:"10. Nov.",s:"Hof",t:"hof",h:"Verhaftungen",x:"Jüdische Hoferinnen und Hofer werden aus ihren Wohnungen geholt. Männer kommen ins Landgerichtsgefängnis Hof, später auch Gefangene aus dem Umland."},
- {d:"10.–16. Nov.",s:"ganzes Reich",t:"reich",h:"Massenverhaftungen",x:"Rund 30.000 jüdische Männer werden in die KZ Dachau, Buchenwald und Sachsenhausen verschleppt. Freigelassen wird oft nur, wer seine Auswanderung zusagt."},
- {d:"12. Nov.",s:"Berlin",t:"reich",h:"Die Opfer sollen zahlen",x:"Göring verkündet eine „Sühneleistung“ von einer Milliarde Reichsmark. Jüdinnen und Juden werden aus dem Wirtschaftsleben ausgeschlossen, Versicherungsleistungen zieht der Staat ein."},
- {d:"17. Nov.",s:"Hof",t:"hof",h:"Transport Richtung Dachau",x:"54 Gefangene aus Hof und Umgebung sollen per Zug ins KZ Dachau gebracht werden. Wie viele Hofer Juden genau dort ankamen, lässt sich laut den Quellen nicht sicher sagen."},
- {d:"Dez. 1938",s:"Hof",t:"hof",h:"Abriss",x:"Das beschädigte Synagogengebäude in der Hallstraße wird abgerissen. Bis 1940 haben fast alle jüdischen Hofer die Stadt verlassen."},
- {d:"1983",s:"Hof",t:"hof",h:"Gedenktafel",x:"An der Hallstraße wird eine Tafel angebracht: „Hier stand von 1927 bis 1938 die Synagoge …“. Seither gibt es dort jährliche Gedenkstunden."},
- {d:"1998",s:"Hof",t:"hof",h:"Neuer Betsaal",x:"Die wieder gewachsene jüdische Gemeinde eröffnet ihr Zentrum in Moschendorf. Im Toraschrein: die 1938 gerettete Torarolle."}
+ {ic:"paris",d:"7. Nov. 1938",s:"Paris",t:"reich",h:"Die Schüsse in Paris",x:"Herschel Grynszpan verletzt den Diplomaten Ernst vom Rath. Die NS-Propaganda macht daraus sofort einen Angriff „des Judentums“ auf Deutschland."},
+ {ic:"speech",d:"9. Nov., abends",s:"München",t:"reich",h:"Goebbels’ Hetzrede",x:"Vom Rath ist tot. Im Alten Rathaus hetzt Goebbels vor Parteiführern: Die Partei soll nicht offiziell organisieren – aber handeln. Noch in der Nacht laufen Befehle an SA und SS."},
+ {ic:"fire",d:"9./10. Nov., Nacht",s:"ganzes Reich",t:"reich",h:"Synagogen brennen",x:"In Städten und Dörfern werden Synagogen angezündet, Wohnungen und Geschäfte verwüstet, Menschen geschlagen und getötet. Die Feuerwehr löscht nur, wenn Nachbarhäuser in Gefahr sind."},
+ {ic:"syn",d:"10. Nov., früh",s:"Hof",t:"hof",h:"Angriff auf die Hofer Synagoge",x:"SS- und SA-Männer dringen in die Synagoge in der Hallstraße ein und zerschlagen die Einrichtung, Hunderte schauen zu. Reste und Kultgegenstände werden auf einem Sportplatz verbrannt. Ein neunjähriges Mädchen rettet heimlich eine Torarolle."},
+ {ic:"door",d:"10. Nov.",s:"Hof",t:"hof",h:"Verhaftungen",x:"Jüdische Hoferinnen und Hofer werden aus ihren Wohnungen geholt. Männer kommen ins Landgerichtsgefängnis Hof, später auch Gefangene aus dem Umland."},
+ {ic:"camp",d:"10.–16. Nov.",s:"ganzes Reich",t:"reich",h:"Massenverhaftungen",x:"Rund 30.000 jüdische Männer werden in die KZ Dachau, Buchenwald und Sachsenhausen verschleppt. Freigelassen wird oft nur, wer seine Auswanderung zusagt."},
+ {ic:"money",d:"12. Nov.",s:"Berlin",t:"reich",h:"Die Opfer sollen zahlen",x:"Göring verkündet eine „Sühneleistung“ von einer Milliarde Reichsmark. Jüdinnen und Juden werden aus dem Wirtschaftsleben ausgeschlossen, Versicherungsleistungen zieht der Staat ein."},
+ {ic:"train",d:"17. Nov.",s:"Hof",t:"hof",h:"Transport Richtung Dachau",x:"54 Gefangene aus Hof und Umgebung sollen per Zug ins KZ Dachau gebracht werden. Wie viele Hofer Juden genau dort ankamen, lässt sich laut den Quellen nicht sicher sagen."},
+ {ic:"rubble",d:"Dez. 1938",s:"Hof",t:"hof",h:"Abriss",x:"Das beschädigte Synagogengebäude in der Hallstraße wird abgerissen. Bis 1940 haben fast alle jüdischen Hofer die Stadt verlassen."},
+ {ic:"plaque",d:"1983",s:"Hof",t:"hof",h:"Gedenktafel",x:"An der Hallstraße wird eine Tafel angebracht: „Hier stand von 1927 bis 1938 die Synagoge …“. Seither gibt es dort jährliche Gedenkstunden."},
+ {ic:"torah",d:"1998",s:"Hof",t:"hof",h:"Neuer Betsaal",x:"Die wieder gewachsene jüdische Gemeinde eröffnet ihr Zentrum in Moschendorf. Im Toraschrein: die 1938 gerettete Torarolle."}
 ];
 const CL=[
  {q:"Das war ein spontaner Ausbruch von Volkszorn.",a:"<b>Falsch.</b> So stellte es die NS-Propaganda dar. Die Befehle kamen von Partei, SA und SS – in Hof waren es SS- und SA-Männer. Viele schauten zu, manche machten mit."},
@@ -339,6 +394,74 @@ const CL=[
 ];
 
 /* Reiter */
+/* Symbole Zeitleiste */
+const IC={
+ paris:'<path d="M24 4v6M24 10l-8 34M24 10l8 34M18 30h12M14 44h20M20 20h8"/>',
+ speech:'<rect x="18" y="6" width="12" height="20" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v8M16 42h16"/>',
+ fire:'<path d="M24 4c8 10 14 16 14 25a14 14 0 0 1-28 0c0-6 3-10 7-14 0 5 2 8 5 9-1-8 0-14 2-20z"/>',
+ syn:'<path d="M8 44V20L24 8l16 12v24M8 44h32M20 44V34a4 4 0 0 1 8 0v10M15 26h4M29 26h4"/><path d="M24 13l3 5h-6zM24 21l3-5h-6z"/>',
+ door:'<path d="M12 44V6h24v38M8 44h32M18 6v38M24 6v38M30 6v38"/>',
+ camp:'<path d="M4 16h40M4 30h40M10 8v34M38 8v34"/><path d="M16 13l3 3-3 3M22 13l3 3-3 3M28 27l3 3-3 3M34 27l3 3-3 3"/>',
+ money:'<ellipse cx="24" cy="12" rx="14" ry="5"/><path d="M10 12v8c0 3 6 5 14 5s14-2 14-5v-8M10 20v8c0 3 6 5 14 5s14-2 14-5v-8M10 28v8c0 3 6 5 14 5s14-2 14-5v-8"/>',
+ train:'<rect x="10" y="8" width="28" height="28" rx="4"/><path d="M10 22h28M16 42l4-6M32 42l-4-6"/><circle cx="17" cy="29" r="2"/><circle cx="31" cy="29" r="2"/>',
+ rubble:'<path d="M4 42h40M8 42l6-10 6 4 5-9 6 7 5-5 6 13M14 22l4-4M30 18l3-5M22 14l2 4"/>',
+ plaque:'<rect x="8" y="8" width="32" height="24" rx="2"/><path d="M14 16h20M14 22h20M14 28h12M24 32v10M14 42h20"/>',
+ torah:'<rect x="6" y="8" width="6" height="32" rx="3"/><rect x="36" y="8" width="6" height="32" rx="3"/><path d="M12 12h24v24H12M17 18h14M17 24h14M17 30h10M9 4v4M9 40v4M39 4v4M39 40v4"/>'
+};
+
+/* Zahlen sichtbar gemacht */
+const VZ=[
+ {t:"≈ 1.400 Synagogen und Betsäle",l:"1 Symbol = 20 Synagogen",n:70,ic:'<path d="M3 21V10l9-7 9 7v11zM10 21v-5a2 2 0 0 1 4 0v5"/>'},
+ {t:"über 7.000 jüdische Geschäfte",l:"1 Symbol = 100 Geschäfte",n:70,ic:'<path d="M3 21V10h18v11zM2 10l2-6h16l2 6M9 21v-6h6v6"/>'},
+ {t:"≈ 30.000 verschleppte Männer",l:"1 Symbol = 500 Männer",n:60,ic:'<circle cx="12" cy="6" r="3.5"/><path d="M5 22v-6a7 7 0 0 1 14 0v6z"/>'},
+ {t:"bis zu 1.500 Tote",l:"1 Symbol = 25 Menschen",n:60,ic:'<path d="M12 2c2 3 3 4.5 3 6a3 3 0 0 1-6 0c0-1.5 1-3 3-6zM9 12h6v10H9z"/>'}
+];
+const vg=document.getElementById('vg'),vt=document.getElementById('vt'),vl=document.getElementById('vl');
+function viz(k){const v=VZ[k];vt.textContent=v.t;vl.textContent=v.l;vg.dataset.k=k;vg.style.setProperty('--c',v.n/5);vg.style.setProperty('--cm',v.n/10);
+ vg.innerHTML=Array.from({length:v.n},(_,j)=>`<svg viewBox="0 0 24 24" style="--j:${j}">${v.ic}</svg>`).join('');
+ document.querySelectorAll('.figs .fig').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k))}
+document.querySelector('.figs').addEventListener('click',e=>{const b=e.target.closest('.fig');if(b)viz(+b.dataset.v)});
+viz(0);
+
+/* Ort im Wandel */
+const ST=[
+ {y:"1927",c:"18. September 1927: Die jüdische Gemeinde weiht ihre Synagoge in der Hallstraße 9 ein – in einem umgebauten Nebengebäude des Bahnhofs."},
+ {y:"10. Nov. 1938",c:"Frühmorgens zertrümmern SS- und SA-Männer die Einrichtung. Hunderte Schaulustige stehen davor. Die Reste werden auf einem Sportplatz verbrannt."},
+ {y:"Dez. 1938",c:"Das verwüstete Gebäude wird abgerissen. Von der Synagoge bleibt nichts."},
+ {y:"Heute",c:"An der Stelle steht ein anderes Gebäude. Seit 1983 erinnert dort eine Tafel an die Synagoge – jedes Jahr mit einer Gedenkstunde."}
+];
+const sc=document.getElementById('scene'),s4=document.getElementById('steps4'),pc=document.getElementById('pcap');
+{
+ let r=5;const rr=()=>(r=(r*16807)%2147483647)/2147483647;
+ const win=(x,cls)=>`<path class="${cls}" d="M${x} 205v-42a14 14 0 0 1 28 0v42z"/>`;
+ const bld=(broken)=>`<path d="M190 250V128l110-62 110 62v122z" fill="var(--bg3)" stroke="var(--line)"/><path d="M180 132l120-72 120 72" fill="none" stroke="var(--mut)" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="300" cy="112" r="20" fill="${broken?'#111':'var(--bg2)'}" stroke="var(--mut)" stroke-width="3"/><path d="M300 98l11 19h-22zM300 126l11-19h-22z" fill="none" stroke="${broken?'var(--mut)':'var(--acc2)'}" stroke-width="2"/>
+  ${[212,250,322,360].map(x=>win(x,broken?'wb':'wl')).join('')}<path d="M282 250v-40a18 18 0 0 1 36 0v40z" fill="${broken?'#0d0d0f':'#3b2e22'}"/>`;
+ let shards='';for(let k=0;k<40;k++){const x=180+rr()*250,y=252+rr()*16,z=3+rr()*7;shards+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}l${z.toFixed(0)} 2-${(z*.6).toFixed(0)} ${(z*.6).toFixed(0)}z" fill="var(--glass)" opacity=".8"/>`}
+ let crowd='';for(let k=0;k<46;k++){const x=20+k*12.6+rr()*6,h=22+rr()*12,y=290-h;crowd+=`<g fill="#0b0b0d" opacity="${(.75+rr()*.25).toFixed(2)}"><circle cx="${x.toFixed(0)}" cy="${(y-5).toFixed(0)}" r="5"/><path d="M${(x-7).toFixed(0)} 292v-${(h-6).toFixed(0)}a7 7 0 0 1 14 0v${(h-6).toFixed(0)}z"/></g>`}
+ let cracks='';[226,264,336,374].forEach(x=>{for(let k=0;k<4;k++){const a=rr()*6.28;cracks+=`<line x1="${x}" y1="185" x2="${(x+Math.cos(a)*14).toFixed(0)}" y2="${(185+Math.sin(a)*24).toFixed(0)}"/>`}});
+ let rub='';for(let k=0;k<26;k++){const x=200+rr()*200,y=232+rr()*20,w=10+rr()*22;rub+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${(6+rr()*8).toFixed(0)}" fill="var(--bg3)" stroke="var(--line)" transform="rotate(${((rr()-.5)*40).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}
+ sc.innerHTML=`<defs><linearGradient id="sk0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27324a"/><stop offset="1" stop-color="#5b5a6e"/></linearGradient>
+ <linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120d0e"/><stop offset="1" stop-color="#4a1d14"/></linearGradient>
+ <linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#5d5f66"/></linearGradient>
+ <linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5a78"/><stop offset="1" stop-color="#9db2c4"/></linearGradient></defs>
+ ${[0,1,2,3].map(k=>`<rect class="ly" data-s="${k}" width="600" height="290" fill="url(#sk${k})"/>`).join('')}
+ <g class="ly" data-s="2"><g fill="#fff" opacity=".7">${Array.from({length:40},()=>`<circle cx="${(rr()*600).toFixed(0)}" cy="${(rr()*240).toFixed(0)}" r="${(1+rr()*1.6).toFixed(1)}" class="snow" style="--sd:${(-rr()*6).toFixed(1)}s"/>`).join('')}</g></g>
+ <rect y="250" width="600" height="40" fill="var(--bg2)"/><line x1="0" y1="250" x2="600" y2="250" stroke="var(--line)"/>
+ <g class="ly" data-s="0">${bld(false)}<g fill="#ffd98a" opacity=".55">${[212,250,322,360].map(x=>`<path class="lit" d="M${x+3} 202v-39a11 11 0 0 1 22 0v39z"/>`).join('')}</g><path d="M190 250h220" stroke="var(--acc2)" stroke-opacity=".3"/></g>
+ <g class="ly" data-s="1">${bld(true)}<g stroke="var(--glass)" stroke-width="1.3">${cracks}</g>${shards}<ellipse cx="300" cy="250" rx="180" ry="30" fill="var(--acc)" opacity=".18"/>${crowd}</g>
+ <g class="ly" data-s="2"><path d="M190 250V128l110-62 110 62v122" fill="none" stroke="var(--mut)" stroke-dasharray="6 6" opacity=".6"/>${rub}</g>
+ <g class="ly" data-s="3"><rect x="160" y="110" width="280" height="140" fill="#cfc8bc"/><rect x="160" y="104" width="280" height="8" fill="#a39b8f"/>${[180,240,330,390].map(x=>`<rect x="${x}" y="130" width="34" height="40" fill="#7d93a6"/>`).join('')}<rect x="282" y="190" width="36" height="60" fill="#6b5a4a"/>
+  <rect class="plq" x="214" y="196" width="50" height="32" rx="2" fill="#4a463f" stroke="#2b2925"/><path d="M220 205h38M220 211h38M220 217h28" stroke="#d8d0c2" stroke-width="1.5"/>
+  <rect x="236" y="236" width="6" height="14" fill="#f3eee4"/><path d="M239 228c2 3 3 4 3 5a3 3 0 0 1-6 0c0-1 1-2 3-5z" fill="#f0a36b" class="lit"/>
+  <g fill="#c94a3a"><circle cx="252" cy="246" r="4"/><circle cx="258" cy="244" r="4"/><circle cx="255" cy="249" r="4"/></g><path d="M255 250v-6" stroke="#3f6b3a"/></g>`;
+ s4.innerHTML=ST.map((t,k)=>`<button role="tab" data-s="${k}" aria-selected="false"><span class="sd"></span>${t.y}</button>`).join('');
+ const set=k=>{sc.dataset.s=k;sc.querySelectorAll('.ly').forEach(g=>g.classList.toggle('on',g.dataset.s==k));s4.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s==k));pc.textContent=ST[k].c;pc.classList.remove('swap');void pc.offsetWidth;pc.classList.add('swap')};
+ s4.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.s)});
+ s4.addEventListener('keydown',e=>{const c=+sc.dataset.s;if(e.key==='ArrowRight'&&c<3){set(c+1);s4.children[c+1].focus()}if(e.key==='ArrowLeft'&&c>0){set(c-1);s4.children[c-1].focus()}});
+ set(0);
+}
+
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(root){root.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,fmt=v=>Math.round(v).toLocaleString('de-DE');if(RM){el.textContent=fmt(n);return}const t0=performance.now(),D=1400;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(n*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
@@ -413,7 +536,7 @@ function render(){
  const L=list();if(i>=L.length)i=0;
  rail.innerHTML=L.map((e,k)=>`<button class="dot ${e.t==='hof'?'hof':''} ${k<i?'past':''}" role="tab" aria-selected="${k===i}" data-k="${k}">${e.d}<small>${e.s}</small></button>`).join('');
  const e=L[i];
- stage.innerHTML=`<div><div class="when">${e.d}</div><span class="tag ${e.t==='hof'?'h':''}">${e.t==='hof'?'Hof':'Deutsches Reich'} · ${e.s}</span></div><div><h3>${e.h}</h3><p style="margin:0">${e.x}</p></div>`;
+ stage.innerHTML=`<div><svg class="tic" viewBox="0 0 48 48" aria-hidden="true">${IC[e.ic]||''}</svg><div class="when">${e.d}</div><span class="tag ${e.t==='hof'?'h':''}">${e.t==='hof'?'Hof':'Deutsches Reich'} · ${e.s}</span></div><div><h3>${e.h}</h3><p style="margin:0">${e.x}</p></div>`;
  stage.classList.remove('swap');void stage.offsetWidth;stage.classList.add('swap');
  pos.textContent=`${i+1} von ${L.length}`;
  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===L.length-1;
@@ -428,8 +551,8 @@ render();
 
 /* Behauptungen */
 const cw=document.getElementById('claims');
-cw.innerHTML=CL.map((c,k)=>`<div class="card claim"><q>${c.q}</q><button aria-expanded="false" data-k="${k}">Aufdecken</button><div class="ans" hidden>${c.a}</div></div>`).join('');
-cw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.nextElementSibling,o=a.hidden;a.hidden=!o;b.textContent=o?'Verbergen':'Aufdecken';b.setAttribute('aria-expanded',o)});
+cw.innerHTML=CL.map((c,k)=>`<div class="flip" data-k="${k}"><button class="fin" aria-pressed="false" aria-label="Behauptung ${k+1} umdrehen"><span class="face front"><span class="ft">Behauptung</span><q>${c.q}</q><span class="fh">Umdrehen ↻</span></span><span class="face back"><span class="ft">Fakt</span><span class="fa">${c.a}</span><span class="fh">Zurück ↺</span></span></button></div>`).join('');
+cw.addEventListener('click',ev=>{const b=ev.target.closest('.fin');if(!b)return;const o=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',o);b.parentElement.classList.toggle('on',o)});
 
 /* Bild: Ziegelwand, Rundbogenfenster, zerbrochen */
 const svg=document.getElementById('art');
