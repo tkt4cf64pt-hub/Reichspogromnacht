@@ -15,7 +15,7 @@ Die Seite ist in Reiter aufgeteilt:
 
 ## Ansehen
 
-Online: **https://tkt4cf64pt-hub.github.io/reichspogromnacht/**
+Online: **https://tkt4cf64pt-hub.github.io/Reichspogromnacht/**
 
 Die Seite besteht aus einer einzigen Datei (`index.html`) und lässt sich auch heruntergeladen im Browser öffnen.
 
