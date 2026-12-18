@@ -224,10 +224,12 @@ textarea:focus,.wform input:focus{outline:3px solid var(--acc);outline-offset:1p
 /* Wortwolke */
 .wform{display:flex;gap:10px;max-width:520px}
 .wform input{flex:1;min-height:48px}
-.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;min-height:280px;padding:34px 26px;margin-top:10px;background:radial-gradient(70% 80% at 50% 50%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),var(--card)}
-.cloud .w{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;animation:pop .6s cubic-bezier(.2,.8,.3,1.4) both}
-.cloud .w.new{animation:wnew 1.2s cubic-bezier(.2,.8,.3,1.2) both}
-@keyframes wnew{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.15);text-shadow:0 0 18px var(--acc)}100%{transform:none}}
+.cloud{position:relative;min-height:260px;margin-top:10px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:radial-gradient(70% 80% at 50% 50%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),var(--card);transition:height .5s ease}
+.cloud .cempty{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center}
+.cloud .w{position:absolute;white-space:nowrap;font-family:"Public Sans",sans-serif;line-height:1;letter-spacing:-.01em;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:left .7s cubic-bezier(.3,.7,.2,1),top .7s cubic-bezier(.3,.7,.2,1),font-size .7s cubic-bezier(.3,.7,.2,1);animation:wpop .7s cubic-bezier(.2,.8,.3,1.3) both;cursor:default}
+.cloud .w.new{animation:wnew 1.3s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes wpop{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,0deg))}}
+@keyframes wnew{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.2)}60%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1.2);text-shadow:0 0 18px var(--acc)}100%{transform:translate(-50%,-50%) rotate(var(--r,0deg))}}
 .cempty{margin:0}
 /* Admin */
 .arow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -240,8 +242,8 @@ textarea:focus,.wform input:focus{outline:3px solid var(--acc);outline-offset:1p
 .wchip{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
 .wchip small{color:var(--mut)}
 .alink{color:var(--mut)!important}
-@media(max-width:600px){.wform{flex-direction:column}.cloud{padding:24px 14px;gap:4px 12px}}
-@media(prefers-reduced-motion:reduce){.curt,.knock,.cloud .w,.cloud .w.new{animation:none}}
+@media(max-width:600px){.wform{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.curt,.knock,.cloud .w,.cloud .w.new{animation:none;transition:none}}
 footer{padding:28px 0 40px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 footer a{color:var(--ink)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.grid,.hofg{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}}
@@ -446,7 +448,7 @@ footer a{color:var(--ink)}
       <button class="cbtn send" type="submit">Hinzufügen</button>
     </form>
     <p class="pmsg" id="wmsg" role="status"></p>
-    <div class="cloud card" id="cloud" aria-live="polite"><p class="mut cempty">Noch keine Wörter – sei die oder der Erste.</p></div>
+    <div class="cloud" id="cloud" aria-live="polite"><p class="mut cempty">Noch keine Wörter – sei die oder der Erste.</p></div>
     <p class="mut small" id="wcount"></p>
     <p class="mut small fbnote" hidden></p>
   </div>
@@ -748,14 +750,56 @@ if(fb){
   b.disabled=false}));
  /* Wortwolke */
  const cloud=$('cloud'),wm=$('wmsg');let seen=new Set(),first=true,WORDS=[];
- const COL=['var(--acc2)','var(--ink)','var(--glass)','var(--acc)'];
+ const COL=['var(--acc2)','var(--glass)','var(--ink)','var(--acc)','#d9c38f','#c79ad0','#8fc1b5'];
+ const spans=new Map();let LAST=[[],1];
+ const meas=document.createElement('canvas').getContext('2d');
+ function layoutCloud(arr,max){
+  LAST=[arr,max];
+  const empty=cloud.querySelector('.cempty');
+  if(!arr.length){spans.forEach(sp=>sp.remove());spans.clear();if(!empty)cloud.insertAdjacentHTML('beforeend','<p class="mut cempty">Noch keine Wörter – sei die oder der Erste.</p>');cloud.style.height='';return}
+  if(empty)empty.remove();
+  /* häufigste zuerst, Mitte zuerst belegen */
+  const items=arr.map(([k,o])=>({k,t:o.t,n:o.n})).sort((a,b)=>b.n-a.n||hash(a.k)-hash(b.k));
+  const few=items.length<6,big=few?54:72,small=16;
+  const placed=[];
+  items.forEach((it,idx)=>{
+   const r=max>1?Math.sqrt((it.n-1)/(max-1)):(idx===0?1:0);
+   it.fs=Math.round(small+(big-small)*(max>1?r:(few?.6:.35)));
+   if(max===1&&idx===0)it.fs=Math.round(big*.8);
+   it.v=idx>0&&hash(it.k)%10<3;           /* ca. 30 % hochkant */
+   meas.font=`600 ${it.fs}px "Public Sans",sans-serif`;
+   const w=meas.measureText(it.t).width,h=it.fs*1.05;
+   it.w=it.v?h:w;it.h=it.v?w:h;
+   const pad=4;let a=0,ok=false,x=0,y=0;
+   const ph=(hash(it.k)%628)/100;
+   for(let step=0;step<4000&&!ok;step++){
+    const rad=1.2*a;x=Math.cos(a+ph)*rad*1.6;y=Math.sin(a+ph)*rad;a+=.08;
+    ok=placed.every(p=>Math.abs(p.x-x)*2>=p.w+it.w+pad||Math.abs(p.y-y)*2>=p.h+it.h+pad);
+   }
+   it.x=x;it.y=y;placed.push(it);
+  });
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  placed.forEach(p=>{x0=Math.min(x0,p.x-p.w/2);x1=Math.max(x1,p.x+p.w/2);y0=Math.min(y0,p.y-p.h/2);y1=Math.max(y1,p.y+p.h/2)});
+  const W=cloud.clientWidth-24,bw=x1-x0,bh=y1-y0;
+  const sc=Math.min(1.25,W/bw,(innerWidth<600?420:520)/bh);
+  const H=Math.max(260,bh*sc+40);cloud.style.height=H+'px';
+  const cx=cloud.clientWidth/2-(x0+bw/2)*sc,cy=H/2-(y0+bh/2)*sc;
+  const keep=new Set();
+  placed.forEach((p,idx)=>{
+   keep.add(p.k);let sp=spans.get(p.k);
+   if(!sp){sp=document.createElement('span');sp.className='w'+(first?'':' new');sp.style.animationDelay=first?(idx*45)+'ms':'0ms';spans.set(p.k,sp);cloud.appendChild(sp)}
+   sp.textContent=p.t;sp.title=p.n+'× genannt';sp.style.color=COL[hash(p.k)%COL.length];
+   sp.style.fontSize=(p.fs*sc).toFixed(1)+'px';sp.style.left=(cx+p.x*sc).toFixed(1)+'px';sp.style.top=(cy+p.y*sc).toFixed(1)+'px';
+   sp.style.setProperty('--r',p.v?'-90deg':'0deg');sp.style.fontWeight=p.n>1||idx===0?'600':'400';
+  });
+  spans.forEach((sp,k)=>{if(!keep.has(k)){sp.remove();spans.delete(k)}});
+ }
+ new ResizeObserver(()=>{if(LAST[0].length)layoutCloud(...LAST)}).observe(cloud);
  const hash=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))|0;return Math.abs(h)};
  function draw(){
   const g=new Map();WORDS.forEach(w=>{const k=key(w.wort);if(!g.has(k))g.set(k,{t:norm(w.wort),n:0,ids:[]});const o=g.get(k);o.n++;o.ids.push(w.id)});
   const arr=[...g.entries()].sort((a,b)=>hash(a[0])-hash(b[0]));const max=Math.max(1,...arr.map(([,o])=>o.n));
-  if(!arr.length){cloud.innerHTML='<p class="mut cempty">Noch keine Wörter – sei die oder der Erste.</p>'}
-  else{cloud.textContent='';arr.forEach(([k,o])=>{const sp=document.createElement('span');sp.className='w'+(!first&&!seen.has(k)?' new':'');sp.textContent=o.t;
-   sp.style.fontSize=(17+34*Math.sqrt(o.n/max))+'px';sp.style.color=COL[hash(k)%COL.length];sp.style.animationDelay=first?(hash(k)%600)+'ms':'0ms';sp.title=o.n+'× genannt';cloud.appendChild(sp)})}
+  layoutCloud(arr,max);
   seen=new Set(arr.map(([k])=>k));first=false;
   $('wcount').textContent=WORDS.length?`${WORDS.length} Nennungen · ${arr.length} verschiedene Wörter`:'';
   drawAdminWords(arr);
