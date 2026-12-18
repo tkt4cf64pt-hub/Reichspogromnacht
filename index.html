@@ -123,6 +123,7 @@ ul.pts li::before{content:"";position:absolute;left:2px;top:15px;width:9px;heigh
 .qnav{display:flex;justify-content:flex-end;margin-top:16px}
 .big{font:600 clamp(48px,8vw,80px)/1 Newsreader,Georgia,serif;margin:0 0 6px}
 
+
 /* Tora */
 .scroll-wrap{display:flex;align-items:center;justify-content:center;height:170px;margin:6px 0 14px;cursor:pointer}
 .roll{position:relative;width:22px;height:150px;border-radius:10px;background:linear-gradient(90deg,#e9dfc8,#fbf5e6 40%,#cfc2a3);box-shadow:inset -2px 0 3px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.6,.05,.2,1);z-index:1}
@@ -318,9 +319,9 @@ footer a{color:var(--ink)}
   <div class="in">
     <div class="phead"><h2>Vom Schuss in Paris bis heute</h2>
       <div class="filt" role="group" aria-label="Ereignisse filtern">
-        <button data-f="all" aria-pressed="true">Alles</button>
+        <button data-f="all" aria-pressed="false">Alles</button>
         <button data-f="reich" aria-pressed="false">Deutsches Reich</button>
-        <button data-f="hof" aria-pressed="false">Nur Hof</button>
+        <button data-f="hof" aria-pressed="true">Nur Hof</button>
       </div></div>
     <div class="rail" id="rail" role="tablist" aria-label="Zeitpunkte"></div>
     <div class="stage" id="stage" aria-live="polite"></div>
@@ -411,7 +412,7 @@ footer a{color:var(--ink)}
 <section class="panel" id="p-nachdenken" role="tabpanel" aria-labelledby="t-nachdenken" hidden>
   <div class="in">
     <div class="phead"><h2>Versetz dich hinein</h2><p class="mut">Anonym · nur deine Lehrkraft liest die Antworten</p></div>
-    <p class="intro">Hof, früher Morgen des 10. November 1938. Zwei Menschen, zwei Blickwinkel. Schreib in ein paar Sätzen, was ihnen durch den Kopf gegangen sein könnte. Es gibt kein Richtig oder Falsch.</p>
+    <p class="intro">Hof, früher Morgen des 10. November 1938. Zwei Menschen, zwei Blickwinkel. Schreib zu beiden jeweils zwei, drei Sätze: Was könnte ihnen durch den Kopf gegangen sein? Es gibt kein Richtig oder Falsch.</p>
     <div class="grid two">
       <form class="card pq" data-frage="nichtjuedisch">
         <svg class="pill" viewBox="0 0 220 120" aria-hidden="true"><rect width="220" height="120" rx="10" fill="var(--bg3)"/><rect x="70" y="14" width="80" height="92" rx="3" fill="#2a1a14"/><rect x="70" y="14" width="80" height="92" rx="3" fill="url(#pgw)"/><path d="M110 14v92M70 60h80" stroke="var(--mut)" stroke-width="3"/><path class="curt" d="M70 14h28c-4 30 2 60-6 92H70z" fill="var(--acc)" opacity=".75"/><path d="M150 14h-20c3 30-2 60 4 92h16z" fill="var(--acc)" opacity=".6"/><circle cx="112" cy="58" r="9" fill="#0b0b0d"/><path d="M98 106c0-20 6-34 14-34s14 14 14 34z" fill="#0b0b0d"/><rect x="66" y="104" width="88" height="6" fill="var(--mut)"/><defs><radialGradient id="pgw" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="var(--acc2)" stop-opacity=".7"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient></defs></svg>
@@ -419,7 +420,7 @@ footer a{color:var(--ink)}
         <h3>Eine nichtjüdische Bürgerin, ein nichtjüdischer Bürger</h3>
         <p class="pqt">Du stehst in der Hallstraße oder schaust aus dem Fenster. SA- und SS-Männer zertrümmern die Synagoge, Hunderte schauen zu. Was geht dir durch den Kopf?</p>
         <label class="vh" for="a1">Deine Antwort</label>
-        <textarea id="a1" maxlength="2000" rows="6" placeholder="Ich denke …" required></textarea>
+        <textarea id="a1" maxlength="2000" rows="6" placeholder="Zwei, drei Sätze reichen …" required></textarea>
         <div class="prow"><span class="cnt mut small">0 / 2000</span><button class="cbtn send" type="submit">Abschicken</button></div>
         <p class="pmsg" role="status"></p>
       </form>
@@ -429,7 +430,7 @@ footer a{color:var(--ink)}
         <h3>Eine jüdische Bürgerin, ein jüdischer Bürger</h3>
         <p class="pqt">Mitten in der Nacht hämmert es an deiner Tür. Männer holen dich oder deine Familie aus der Wohnung. Deine Synagoge wird verwüstet. Was geht dir durch den Kopf?</p>
         <label class="vh" for="a2">Deine Antwort</label>
-        <textarea id="a2" maxlength="2000" rows="6" placeholder="Ich denke …" required></textarea>
+        <textarea id="a2" maxlength="2000" rows="6" placeholder="Zwei, drei Sätze reichen …" required></textarea>
         <div class="prow"><span class="cnt mut small">0 / 2000</span><button class="cbtn send" type="submit">Abschicken</button></div>
         <p class="pmsg" role="status"></p>
       </form>
@@ -598,13 +599,8 @@ cb.onclick=()=>{const o=cd.dataset.lit!=='true';cd.dataset.lit=o;cb.setAttribute
 const QZ=[
  {q:"Wann fanden die Novemberpogrome statt?",o:["30. Januar 1933","9./10. November 1938","1. September 1939","20. Januar 1942"],r:1,w:"In der Nacht vom 9. auf den 10. November 1938 – und am Tag danach."},
  {q:"Welches Ereignis nutzten die Nationalsozialisten als Vorwand?",o:["Den Reichstagsbrand","Die Schüsse auf den Diplomaten Ernst vom Rath in Paris","Den Beginn des Zweiten Weltkriegs","Die Olympischen Spiele"],r:1,w:"Herschel Grynszpan schoss am 7. November in Paris auf vom Rath, der am 9. November starb."},
- {q:"Wer hielt am Abend des 9. November in München die Hetzrede?",o:["Adolf Hitler","Hermann Göring","Joseph Goebbels","Heinrich Himmler"],r:2,w:"Goebbels hetzte vor Parteiführern im Alten Rathaus – danach liefen die Befehle an SA und SS."},
  {q:"Warum ist das Wort „Reichskristallnacht“ problematisch?",o:["Es ist zu lang","Es verharmlost die Gewalt, als ginge es nur um Glas","Es stammt aus der DDR","Es bezeichnet nur Ereignisse in Berlin"],r:1,w:"Es war ein NS-Wort. Heute sagt man Novemberpogrome 1938 oder Reichspogromnacht."},
- {q:"Wo stand die Hofer Synagoge, die 1938 zerstört wurde?",o:["In der Ludwigstraße","In der Hallstraße 9","In Moschendorf","Am Maxplatz"],r:1,w:"Hallstraße 9, eingeweiht 1927. In der Ludwigstraße lag der frühere Betsaal, in Moschendorf ist das heutige Zentrum."},
  {q:"Wer verwüstete die Synagoge in Hof?",o:["Die Feuerwehr","Soldaten der Wehrmacht","SS- und SA-Männer","Niemand – sie brannte durch einen Unfall"],r:2,w:"SS- und SA-Männer – während Hunderte zuschauten."},
- {q:"Was geschah mit der Einrichtung und den heiligen Gegenständen?",o:["Sie kamen ins Museum","Sie wurden auf einem Sportplatz verbrannt","Sie wurden der Gemeinde zurückgegeben","Sie wurden versteigert"],r:1,w:"Die Reste wurden auf einen Sportplatz gefahren und dort verbrannt."},
- {q:"Wie viele jüdische Männer wurden im ganzen Reich in KZ verschleppt?",o:["etwa 3.000","etwa 30.000","etwa 300.000","etwa 1.400"],r:1,w:"Rund 30.000 Männer kamen nach Dachau, Buchenwald und Sachsenhausen."},
- {q:"Wer musste die „Sühneleistung“ von einer Milliarde Reichsmark zahlen?",o:["Die Täter","Die Versicherungen","Die jüdische Bevölkerung","Die Stadt Hof"],r:2,w:"Die Opfer sollten zahlen – ein weiterer Schritt der Ausplünderung."},
  {q:"Was wurde aus der Torarolle, die ein Mädchen 1938 rettete?",o:["Sie ging verloren","Sie steht heute im Toraschrein der Hofer Synagoge","Sie liegt in einem Museum in Berlin","Sie wurde nach Israel gebracht"],r:1,w:"Ein neunjähriges christliches Mädchen rettete sie unbemerkt aus dem Feuer."}
 ];
 let qi=0,qs=0,qa=false;
@@ -613,7 +609,7 @@ function qrender(){
  qp.style.width=(qi/QZ.length*100)+'%';
  if(qi>=QZ.length){
   qm.textContent='Fertig';
-  const msg=qs>=8?'Sehr gut – du hast die Inhalte verstanden.':qs>=5?'Schon ordentlich. Schau dir die Reiter noch einmal an.':'Lies die Reiter noch einmal in Ruhe und versuch es erneut.';
+  const msg=qs>=4?'Sehr gut – du hast die Inhalte verstanden.':qs>=3?'Schon ordentlich. Schau dir die Reiter noch einmal an.':'Lies die Reiter noch einmal in Ruhe und versuch es erneut.';
   qel.innerHTML=`<p class="big">${qs} / ${QZ.length}</p><p>${msg}</p><div class="qnav" style="justify-content:flex-start"><button class="cbtn" id="qre">Nochmal versuchen</button></div>`;
   document.getElementById('qre').onclick=()=>{qi=0;qs=0;qrender()};return}
  const q=QZ[qi];qa=false;
@@ -634,7 +630,7 @@ qrender();
 
 /* Zeitleiste */
 const rail=document.getElementById('rail'),stage=document.getElementById('stage'),pos=document.getElementById('pos');
-let f='all',i=0;
+let f='hof',i=0;
 const list=()=>EV.filter(e=>f==='all'||e.t===f);
 function render(){
  const L=list();if(i>=L.length)i=0;
