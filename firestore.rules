@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Nur dieses Google-Konto darf Antworten lesen und Einträge löschen.
+    // DEINE-EMAIL@gmail.com durch deine eigene Google-Adresse ersetzen!
+    function istLehrkraft() {
+      return request.auth != null
+        && request.auth.token.email == 'DEINE-EMAIL@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Antworten auf die zwei Perspektiv-Fragen: alle dürfen abschicken, nur die Lehrkraft lesen.
+    match /antworten/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['frage', 'text', 'zeit'])
+        && request.resource.data.frage in ['nichtjuedisch', 'juedisch']
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000
+        && request.resource.data.zeit == request.time;
+      allow read, delete: if istLehrkraft();
+    }
+
+    // Wortwolke: alle dürfen lesen und ein Wort hinzufügen, nur die Lehrkraft löschen.
+    match /woerter/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['wort', 'zeit'])
+        && request.resource.data.wort is string
+        && request.resource.data.wort.size() > 0
+        && request.resource.data.wort.size() <= 30
+        && request.resource.data.zeit == request.time;
+      allow delete: if istLehrkraft();
+    }
+  }
+}

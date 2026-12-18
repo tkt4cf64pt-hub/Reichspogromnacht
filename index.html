@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pogromnacht in Hof</title>
-<meta name="claude:search" content="Informationsseite im Stil eines Gedenkplakats über die Novemberpogrome 1938 (Reichspogromnacht), allgemein und am Beispiel der Stadt Hof an der Saale. Inhalte in Reitern: Überblick, Zeitleiste zum Durchklicken, Hof 1938, Behauptungen prüfen und Erinnern heute und ein Quiz mit zehn Fragen, überwiegend in Stichpunkten. Dunkle, ruhige Gestaltung mit einem gezeichneten zerbrochenen Fenster.">
+<meta name="claude:search" content="Informationsseite im Stil eines Gedenkplakats über die Novemberpogrome 1938 (Reichspogromnacht), allgemein und am Beispiel der Stadt Hof an der Saale. Inhalte in Reitern: Überblick, Zeitleiste zum Durchklicken, Hof 1938, Behauptungen prüfen und Erinnern heute, ein Quiz mit zehn Fragen, zwei Perspektiv-Fragen und eine gemeinsame Wortwolke, überwiegend in Stichpunkten. Dunkle, ruhige Gestaltung mit einem gezeichneten zerbrochenen Fenster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;600&display=swap">
 <style>
@@ -39,6 +39,7 @@ header{position:relative;background:radial-gradient(120% 90% at 78% 60%,color-mi
 .tabbar{background:var(--bg2);border-bottom:1px solid var(--line)}
 @media(min-width:900px){.tabbar{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg2) 88%,transparent)}}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+@media(min-width:900px){.tabs{flex-wrap:wrap;overflow:visible}}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;display:inline-flex;align-items:center;gap:9px;font:600 15px "Public Sans",sans-serif;min-height:46px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
 .tabs button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -203,6 +204,44 @@ button.fig[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 14%,transp
 .fh{margin-top:auto;font-size:14px;color:var(--mut)}
 @media(max-width:600px){.steps4 button{font-size:13px}.pcap{font-size:18px}.flip,.fin{min-height:250px}}
 @media(prefers-reduced-motion:reduce){.vgrid svg,.stage.swap .tic *,.snow,.lit,.pcap.swap{animation:none}.fin,.ly{transition:none}}
+/* Nachdenken */
+.pq{display:flex;flex-direction:column;gap:10px}
+.pill{width:100%;height:auto;max-height:150px;border-radius:10px;margin-bottom:6px}
+.curt{animation:curt 5s ease-in-out infinite alternate;transform-origin:70px 14px}
+@keyframes curt{to{transform:skewX(-4deg)}}
+.knock{animation:knock 1.6s ease-in-out infinite}
+@keyframes knock{0%,60%,100%{opacity:0}10%,30%{opacity:1}20%{opacity:.3}}
+.pq h3{margin:0}
+.pqt{font-size:16px;margin:0;color:var(--mut)}
+textarea,.wform input{width:100%;font:16px/1.5 "Public Sans",sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+textarea:focus,.wform input:focus{outline:3px solid var(--acc);outline-offset:1px;border-color:transparent}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.send{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.send:disabled{opacity:.45;cursor:default}
+.pmsg{margin:0;font-size:15px;min-height:1.2em}.pmsg.ok{color:#6fc39a}.pmsg.err{color:var(--acc2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fbnote{margin-top:16px}
+/* Wortwolke */
+.wform{display:flex;gap:10px;max-width:520px}
+.wform input{flex:1;min-height:48px}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;min-height:280px;padding:34px 26px;margin-top:10px;background:radial-gradient(70% 80% at 50% 50%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),var(--card)}
+.cloud .w{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;animation:pop .6s cubic-bezier(.2,.8,.3,1.4) both}
+.cloud .w.new{animation:wnew 1.2s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes wnew{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.15);text-shadow:0 0 18px var(--acc)}100%{transform:none}}
+.cempty{margin:0}
+/* Admin */
+.arow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.alist{display:grid;gap:8px;max-height:520px;overflow:auto}
+.aitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-size:15.5px}
+.aitem p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.aitem time{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+.xb{font:600 14px "Public Sans",sans-serif;min-width:44px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer}
+.xb:hover{color:var(--acc2);border-color:var(--acc2)}
+.wadmin{display:flex;flex-wrap:wrap;gap:8px}
+.wchip{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
+.wchip small{color:var(--mut)}
+.alink{color:var(--mut)!important}
+@media(max-width:600px){.wform{flex-direction:column}.cloud{padding:24px 14px;gap:4px 12px}}
+@media(prefers-reduced-motion:reduce){.curt,.knock,.cloud .w,.cloud .w.new{animation:none}}
 footer{padding:28px 0 40px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 footer a{color:var(--ink)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.grid,.hofg{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}}
@@ -237,6 +276,8 @@ footer a{color:var(--ink)}
     <button role="tab" id="t-pruefen" aria-controls="p-pruefen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/><circle cx="12" cy="12" r="9"/></svg>Behauptungen</button>
     <button role="tab" id="t-erinnern" aria-controls="p-erinnern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.5 2 2 3.2 2 4.3a2 2 0 0 1-4 0C10 6.2 10.5 5 12 3zM9 11h6v10H9z"/></svg>Erinnern</button>
     <button role="tab" id="t-quiz" aria-controls="p-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Quiz</button>
+    <button role="tab" id="t-nachdenken" aria-controls="p-nachdenken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Nachdenken</button>
+    <button role="tab" id="t-mensch" aria-controls="p-mensch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Mensch sein</button>
   </div></div>
 </div>
 
@@ -365,9 +406,70 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
+<section class="panel" id="p-nachdenken" role="tabpanel" aria-labelledby="t-nachdenken" hidden>
+  <div class="in">
+    <div class="phead"><h2>Versetz dich hinein</h2><p class="mut">Anonym · nur deine Lehrkraft liest die Antworten</p></div>
+    <p class="intro">Hof, früher Morgen des 10. November 1938. Zwei Menschen, zwei Blickwinkel. Schreib in ein paar Sätzen, was ihnen durch den Kopf gegangen sein könnte. Es gibt kein Richtig oder Falsch.</p>
+    <div class="grid two">
+      <form class="card pq" data-frage="nichtjuedisch">
+        <svg class="pill" viewBox="0 0 220 120" aria-hidden="true"><rect width="220" height="120" rx="10" fill="var(--bg3)"/><rect x="70" y="14" width="80" height="92" rx="3" fill="#2a1a14"/><rect x="70" y="14" width="80" height="92" rx="3" fill="url(#pgw)"/><path d="M110 14v92M70 60h80" stroke="var(--mut)" stroke-width="3"/><path class="curt" d="M70 14h28c-4 30 2 60-6 92H70z" fill="var(--acc)" opacity=".75"/><path d="M150 14h-20c3 30-2 60 4 92h16z" fill="var(--acc)" opacity=".6"/><circle cx="112" cy="58" r="9" fill="#0b0b0d"/><path d="M98 106c0-20 6-34 14-34s14 14 14 34z" fill="#0b0b0d"/><rect x="66" y="104" width="88" height="6" fill="var(--mut)"/><defs><radialGradient id="pgw" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="var(--acc2)" stop-opacity=".7"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient></defs></svg>
+        <div class="k">Perspektive 1</div>
+        <h3>Eine nichtjüdische Bürgerin, ein nichtjüdischer Bürger</h3>
+        <p class="pqt">Du stehst in der Hallstraße oder schaust aus dem Fenster. SA- und SS-Männer zertrümmern die Synagoge, Hunderte schauen zu. Was geht dir durch den Kopf?</p>
+        <label class="vh" for="a1">Deine Antwort</label>
+        <textarea id="a1" maxlength="2000" rows="6" placeholder="Ich denke …" required></textarea>
+        <div class="prow"><span class="cnt mut small">0 / 2000</span><button class="cbtn send" type="submit">Abschicken</button></div>
+        <p class="pmsg" role="status"></p>
+      </form>
+      <form class="card pq" data-frage="juedisch">
+        <svg class="pill" viewBox="0 0 220 120" aria-hidden="true"><rect width="220" height="120" rx="10" fill="var(--bg3)"/><rect x="40" y="16" width="62" height="96" rx="2" fill="#3b2e22" stroke="#1a140f" stroke-width="3"/><circle cx="92" cy="66" r="3" fill="#c9a45c"/><path d="M106 22l14 6M108 40l16 2M106 58l15-3" stroke="var(--acc2)" stroke-width="3" stroke-linecap="round" class="knock"/><rect x="138" y="30" width="58" height="44" rx="2" fill="#0d0d10" stroke="var(--mut)" stroke-width="2"/><path d="M167 30v44M138 52h58" stroke="var(--mut)" stroke-width="2"/><circle cx="160" cy="92" r="7" fill="#0b0b0d"/><path d="M150 112c0-10 4-14 10-14s10 4 10 14z" fill="#0b0b0d"/><circle cx="180" cy="96" r="5" fill="#0b0b0d"/><path d="M173 112c0-7 3-10 7-10s7 3 7 10z" fill="#0b0b0d"/></svg>
+        <div class="k">Perspektive 2</div>
+        <h3>Eine jüdische Bürgerin, ein jüdischer Bürger</h3>
+        <p class="pqt">Mitten in der Nacht hämmert es an deiner Tür. Männer holen dich oder deine Familie aus der Wohnung. Deine Synagoge wird verwüstet. Was geht dir durch den Kopf?</p>
+        <label class="vh" for="a2">Deine Antwort</label>
+        <textarea id="a2" maxlength="2000" rows="6" placeholder="Ich denke …" required></textarea>
+        <div class="prow"><span class="cnt mut small">0 / 2000</span><button class="cbtn send" type="submit">Abschicken</button></div>
+        <p class="pmsg" role="status"></p>
+      </form>
+    </div>
+    <p class="mut small fbnote" hidden></p>
+  </div>
+</section>
+
+<section class="panel" id="p-mensch" role="tabpanel" aria-labelledby="t-mensch" hidden>
+  <div class="in">
+    <div class="phead"><h2>Was macht es für dich aus, ein Mensch zu sein?</h2></div>
+    <p class="intro">Die Pogromnacht hat Menschen ihre Würde genommen. Schreib ein Wort, das für dich zum Menschsein gehört. Alle Wörter erscheinen live in der Wolke – je öfter eins genannt wird, desto größer.</p>
+    <form class="wform" id="wform">
+      <label class="vh" for="wort">Dein Wort</label>
+      <input id="wort" maxlength="30" autocomplete="off" placeholder="z. B. Würde" required>
+      <button class="cbtn send" type="submit">Hinzufügen</button>
+    </form>
+    <p class="pmsg" id="wmsg" role="status"></p>
+    <div class="cloud card" id="cloud" aria-live="polite"><p class="mut cempty">Noch keine Wörter – sei die oder der Erste.</p></div>
+    <p class="mut small" id="wcount"></p>
+    <p class="mut small fbnote" hidden></p>
+  </div>
+</section>
+
+<section class="panel" id="p-admin" hidden>
+  <div class="in">
+    <div class="phead"><h2>Lehrkraft-Bereich</h2><div class="arow"><span class="mut small" id="awho"></span><button class="cbtn" id="alogin">Mit Google anmelden</button><button class="cbtn" id="alogout" hidden>Abmelden</button></div></div>
+    <p class="mut" id="astate">Hier liest du die Antworten und verwaltest die Wortwolke. Nur das freigeschaltete Google-Konto hat Zugriff.</p>
+    <div id="abody" hidden>
+      <div class="grid two">
+        <div class="card"><div class="k">Perspektive 1 · nichtjüdisch</div><div class="alist" id="al1"></div></div>
+        <div class="card"><div class="k">Perspektive 2 · jüdisch</div><div class="alist" id="al2"></div></div>
+      </div>
+      <div class="arow" style="margin:14px 0 26px"><button class="cbtn" id="acopy">Alle Antworten kopieren</button></div>
+      <div class="card"><div class="k">Wortwolke verwalten</div><p class="mut small" style="margin-top:0">Ein Klick auf ✕ löscht das Wort mit allen Nennungen – sofort bei allen.</p><div class="wadmin" id="wadmin"></div></div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="in">
-    <p style="max-width:none">Quellen: Haus der Bayerischen Geschichte, „Jüdisches Leben in Bayern“ (<a href="https://hdbg.eu/juedisches_leben/synagoge/hof/411">Synagoge Hof</a>, <a href="https://hdbg.eu/juedisches_leben/gemeinde/hof/412">Gemeinde Hof</a>); <a href="https://www.alemannia-judaica.de/hof_synagoge.htm">Alemannia Judaica</a>; Stadt Hof, <a href="https://schicksale-juedischer-hofer.de/die-novemberpogrome-reichskristallnacht/">Schicksale jüdischer Hofer</a>. Allgemeine Zahlen nach Bundeszentrale für politische Bildung. Einzelne Angaben (Uhrzeiten, Zahl der Verhafteten) weichen zwischen den Quellen leicht ab.</p>
+    <p style="max-width:none">Quellen: Haus der Bayerischen Geschichte, „Jüdisches Leben in Bayern“ (<a href="https://hdbg.eu/juedisches_leben/synagoge/hof/411">Synagoge Hof</a>, <a href="https://hdbg.eu/juedisches_leben/gemeinde/hof/412">Gemeinde Hof</a>); <a href="https://www.alemannia-judaica.de/hof_synagoge.htm">Alemannia Judaica</a>; Stadt Hof, <a href="https://schicksale-juedischer-hofer.de/die-novemberpogrome-reichskristallnacht/">Schicksale jüdischer Hofer</a>. Allgemeine Zahlen nach Bundeszentrale für politische Bildung. Einzelne Angaben (Uhrzeiten, Zahl der Verhafteten) weichen zwischen den Quellen leicht ab. <a href="#admin" class="alink">Lehrkraft-Bereich</a></p>
   </div>
 </footer>
 
@@ -465,7 +567,7 @@ const sc=document.getElementById('scene'),s4=document.getElementById('steps4'),p
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(root){root.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,fmt=v=>Math.round(v).toLocaleString('de-DE');if(RM){el.textContent=fmt(n);return}const t0=performance.now(),D=1400;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(n*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
-const ids=tabs.map(t=>t.getAttribute('aria-controls'));const P=h=>'p-'+h;
+const ids=tabs.map(t=>t.getAttribute('aria-controls')).concat('p-admin');const P=h=>'p-'+h;
 function show(id,focus){
  if(!ids.includes(id))id=ids[0];
  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
@@ -601,6 +703,93 @@ for(let k=0;k<44;k++){
 let em='';for(let k=0;k<26;k++){const x=Lx+rnd()*w,y=B-rnd()*120;em+=`<circle class="ember" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+rnd()*1.8).toFixed(1)}" fill="${rnd()<.5?'var(--acc2)':'#ffd9a8'}" style="--d:${(4+rnd()*5).toFixed(1)}s;--dl:${(-rnd()*8).toFixed(1)}s;--dx:${((rnd()-.5)*80).toFixed(0)}px"/>`}
 s+=`<g>${em}</g>`;
 svg.innerHTML=s;
+}
+</script>
+<script type="module">
+/* ===== Firebase-Zugangsdaten hier eintragen (aus der Firebase-Konsole) ===== */
+const FIREBASE_CONFIG = null;
+/* ========================================================================= */
+const FBV='13.4.0';
+const $=id=>document.getElementById(id);
+const notes=[...document.querySelectorAll('.fbnote')];
+const forms=[...document.querySelectorAll('form.pq')],wform=$('wform');
+const off=msg=>{notes.forEach(n=>{n.hidden=false;n.textContent=msg});[...forms,wform].forEach(f=>f.querySelectorAll('button,textarea,input').forEach(x=>x.disabled=true));$('astate').textContent=msg;$('alogin').disabled=true};
+forms.forEach(f=>{const t=f.querySelector('textarea'),c=f.querySelector('.cnt');t.addEventListener('input',()=>c.textContent=`${t.value.length} / 2000`)});
+const fmtT=ts=>{try{return ts?ts.toDate().toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):''}catch(e){return ''}};
+const norm=w=>w.trim().replace(/\s+/g,' ');
+const key=w=>norm(w).toLocaleLowerCase('de-DE');
+
+let fb;
+if(!FIREBASE_CONFIG){off('Diese Funktion wird gerade eingerichtet und ist bald verfügbar.')}
+else{
+ try{
+  const base=`https://www.gstatic.com/firebasejs/${FBV}/`;
+  const [A,F,U]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js'),import(base+'firebase-auth.js')]);
+  const app=A.initializeApp(FIREBASE_CONFIG);fb={F,U,db:F.getFirestore(app),auth:U.getAuth(app)};
+ }catch(e){off('Antworten und Wortwolke funktionieren nur auf der Website: tkt4cf64pt-hub.github.io/Reichspogromnacht')}
+}
+if(fb){
+ const {F,U,db,auth}=fb;
+ /* Antworten senden */
+ forms.forEach(f=>f.addEventListener('submit',async e=>{
+  e.preventDefault();const t=f.querySelector('textarea'),b=f.querySelector('.send'),m=f.querySelector('.pmsg');
+  const text=t.value.trim();if(!text){m.className='pmsg err';m.textContent='Schreib zuerst etwas.';return}
+  b.disabled=true;m.className='pmsg';m.textContent='Wird gesendet …';
+  try{await F.addDoc(F.collection(db,'antworten'),{frage:f.dataset.frage,text,zeit:F.serverTimestamp()});
+   t.value='';f.querySelector('.cnt').textContent='0 / 2000';m.className='pmsg ok';m.textContent='Danke! Deine Antwort ist angekommen.'}
+  catch(err){m.className='pmsg err';m.textContent='Senden hat nicht geklappt. Versuch es gleich nochmal.'}
+  b.disabled=false}));
+ /* Wortwolke */
+ const cloud=$('cloud'),wm=$('wmsg');let seen=new Set(),first=true,WORDS=[];
+ const COL=['var(--acc2)','var(--ink)','var(--glass)','var(--acc)'];
+ const hash=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))|0;return Math.abs(h)};
+ function draw(){
+  const g=new Map();WORDS.forEach(w=>{const k=key(w.wort);if(!g.has(k))g.set(k,{t:norm(w.wort),n:0,ids:[]});const o=g.get(k);o.n++;o.ids.push(w.id)});
+  const arr=[...g.entries()].sort((a,b)=>hash(a[0])-hash(b[0]));const max=Math.max(1,...arr.map(([,o])=>o.n));
+  if(!arr.length){cloud.innerHTML='<p class="mut cempty">Noch keine Wörter – sei die oder der Erste.</p>'}
+  else{cloud.textContent='';arr.forEach(([k,o])=>{const sp=document.createElement('span');sp.className='w'+(!first&&!seen.has(k)?' new':'');sp.textContent=o.t;
+   sp.style.fontSize=(17+34*Math.sqrt(o.n/max))+'px';sp.style.color=COL[hash(k)%COL.length];sp.style.animationDelay=first?(hash(k)%600)+'ms':'0ms';sp.title=o.n+'× genannt';cloud.appendChild(sp)})}
+  seen=new Set(arr.map(([k])=>k));first=false;
+  $('wcount').textContent=WORDS.length?`${WORDS.length} Nennungen · ${arr.length} verschiedene Wörter`:'';
+  drawAdminWords(arr);
+ }
+ F.onSnapshot(F.query(F.collection(db,'woerter'),F.orderBy('zeit','asc'),F.limit(1000)),snap=>{WORDS=snap.docs.map(d=>({id:d.id,wort:String(d.data().wort||'')})).filter(w=>w.wort);draw()},()=>{cloud.innerHTML='<p class="mut cempty">Die Wortwolke lädt gerade nicht. Lade die Seite neu.</p>'});
+ wform.addEventListener('submit',async e=>{
+  e.preventDefault();const inp=$('wort'),b=wform.querySelector('.send');const w=norm(inp.value);
+  if(!w){return}if(w.length>30){wm.className='pmsg err';wm.textContent='Höchstens 30 Zeichen.';return}
+  let n=0;try{n=+localStorage.getItem('ph-words')||0}catch(x){}
+  if(n>=3){wm.className='pmsg err';wm.textContent='Du hast schon 3 Wörter eingetragen – danke!';return}
+  b.disabled=true;
+  try{await F.addDoc(F.collection(db,'woerter'),{wort:w,zeit:F.serverTimestamp()});inp.value='';try{localStorage.setItem('ph-words',n+1)}catch(x){}
+   wm.className='pmsg ok';wm.textContent='Danke! Dein Wort steht jetzt in der Wolke.'}
+  catch(err){wm.className='pmsg err';wm.textContent='Das hat nicht geklappt. Versuch es gleich nochmal.'}
+  b.disabled=false});
+ /* Lehrkraft-Bereich */
+ let ADMIN=false,unsubA=null,ANS=[];
+ function drawAdminWords(arr){const box=$('wadmin');if(!ADMIN){box.textContent='';return}
+  box.textContent='';if(!arr.length){box.textContent='Noch keine Wörter.';return}
+  arr.sort((a,b)=>b[1].n-a[1].n).forEach(([k,o])=>{const c=document.createElement('span');c.className='wchip';const t=document.createElement('span');t.textContent=o.t+' ';const sm=document.createElement('small');sm.textContent='×'+o.n;t.appendChild(sm);
+   const x=document.createElement('button');x.className='xb';x.textContent='✕';x.setAttribute('aria-label',`„${o.t}“ löschen`);
+   x.onclick=async()=>{x.disabled=true;try{await Promise.all(o.ids.map(id=>F.deleteDoc(F.doc(db,'woerter',id))))}catch(e){x.disabled=false;alertA('Löschen ging nicht – bist du angemeldet?')}};
+   c.append(t,x);box.appendChild(c)})}
+ const alertA=t=>{$('astate').textContent=t};
+ function drawAns(){['nichtjuedisch','juedisch'].forEach((q,k)=>{const box=$(k?'al2':'al1');box.textContent='';const L=ANS.filter(a=>a.frage===q);
+  if(!L.length){box.textContent='Noch keine Antworten.';return}
+  L.forEach(a=>{const it=document.createElement('div');it.className='aitem';const d=document.createElement('div');const p=document.createElement('p');p.textContent=a.text;const tm=document.createElement('time');tm.textContent=fmtT(a.zeit);d.append(p,tm);
+   const x=document.createElement('button');x.className='xb';x.textContent='✕';x.setAttribute('aria-label','Antwort löschen');x.onclick=async()=>{x.disabled=true;try{await F.deleteDoc(F.doc(db,'antworten',a.id))}catch(e){x.disabled=false}};
+   it.append(d,x);box.appendChild(it)})})}
+ $('acopy').onclick=async e=>{const txt=['nichtjuedisch','juedisch'].map((q,k)=>`Perspektive ${k+1} (${k?'jüdisch':'nichtjüdisch'}):\n`+ANS.filter(a=>a.frage===q).map(a=>'- '+a.text.replace(/\n+/g,' ')).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);e.target.textContent='Kopiert ✓'}catch(x){e.target.textContent='Kopieren nicht möglich'}setTimeout(()=>e.target.textContent='Alle Antworten kopieren',2000)};
+ $('alogin').onclick=async()=>{try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){alertA('Anmeldung abgebrochen oder blockiert. Erlaube Pop-ups für diese Seite und versuch es nochmal.')}};
+ $('alogout').onclick=()=>U.signOut(auth);
+ U.onAuthStateChanged(auth,user=>{
+  if(unsubA){unsubA();unsubA=null}ADMIN=false;$('abody').hidden=true;
+  $('alogin').hidden=!!user;$('alogout').hidden=!user;$('awho').textContent=user?user.email:'';
+  if(!user){alertA('Hier liest du die Antworten und verwaltest die Wortwolke. Nur das freigeschaltete Google-Konto hat Zugriff.');draw();return}
+  unsubA=F.onSnapshot(F.query(F.collection(db,'antworten'),F.orderBy('zeit','desc')),snap=>{
+   ADMIN=true;$('abody').hidden=false;alertA(`Angemeldet. ${snap.size} Antworten.`);ANS=snap.docs.map(d=>({id:d.id,...d.data(),text:String(d.data().text||'')}));drawAns();draw()},
+   ()=>{alertA(`Das Konto ${user.email} ist nicht freigeschaltet. Melde dich mit dem Konto an, das in den Firebase-Regeln steht.`)});
+ });
 }
 </script>
 </body>
